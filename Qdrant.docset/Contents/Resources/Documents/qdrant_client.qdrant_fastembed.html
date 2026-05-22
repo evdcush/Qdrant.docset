@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+<head>
+<meta charset="utf-8"/>
+<meta content="Docutils 0.18.1: http://docutils.sourceforge.net/" name="generator">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>qdrant_client.qdrant_fastembed module — Qdrant Client  documentation</title>
+<link href="_static/images/favicon.ico" rel="shortcut icon"/>
+<link href="_static/css/theme.css" rel="stylesheet" type="text/css"/>
+<link href="_static/css/font_awesome_all.min.css" rel="stylesheet" type="text/css"/>
+<!-- <link rel="stylesheet" href="_static/pygments.css" type="text/css" /> -->
+<link href="_static/pygments.css" rel="stylesheet" type="text/css"/>
+<link href="_static/css/theme.css" rel="stylesheet" type="text/css"/>
+<link href="genindex.html" rel="index" title="Index"/>
+<link href="search.html" rel="search" title="Search"/>
+<link href="qdrant_client.html" rel="next" title="qdrant_client package"/>
+<link href="qdrant_client.async_qdrant_client.html" rel="prev" title="qdrant_client.async_qdrant_client module"/>
+<script src="_static/js/modernizr.min.js"></script>
+<!-- Preload the theme fonts -->
+<link as="font" crossorigin="anonymous" href="_static/fonts/FreightSans/freight-sans-book.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/FreightSans/freight-sans-medium.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/IBMPlexMono/IBMPlexMono-Medium.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/FreightSans/freight-sans-bold.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/FreightSans/freight-sans-medium-italic.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/IBMPlexMono/IBMPlexMono-SemiBold.woff2" rel="preload" type="font/woff2"/>
+<!-- Preload the katex fonts -->
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Math-Italic.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Main-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Main-Bold.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size1-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size4-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size2-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size3-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Caligraphic-Regular.woff2" rel="preload" type="font/woff2"/>
+<script crossorigin="anonymous" defer="" integrity="sha384-xBXmu0dk1bEoiwd71wOonQLyH+VpgR1XcDH3rtxrLww5ajNTuMvBdL5SOiFZnNdp" src="https://use.fontawesome.com/releases/v6.1.1/js/all.js"></script>
+</meta></head>
+<div class="container-fluid header-holder tutorials-header" id="header-holder">
+<div class="container">
+<div class="header-container">
+<a aria-label="Logo" class="header-logo" href="/">
+<img class="call-to-action-img" src="_static/images/logo.svg"/>
+</a>
+<div class="main-menu">
+<ul>
+<li>
+<a href="/">Get Started</a>
+</li>
+<li>
+<a href="https://qdrant.tech/blog/" target="_blank">Blog</a>
+</li>
+<li class="mr-4">
+<div class="resources-dropdown" data-toggle="resources-dropdown" id="resourcesDropdownButton">
+<a class="resource-option with-down-arrow">
+                Community
+              </a>
+<div class="resources-dropdown-menu">
+<a class="nav-dropdown-item" href="https://www.linkedin.com/company/qdrant/">
+<span class="dropdown-title">
+<i class="fa-brands fa-linkedin"></i>
+                    Linkedin
+                  </span>
+</a>
+<a class="nav-dropdown-item" href="https://twitter.com/qdrant_engine" target="_blank">
+<span class="dropdown-title">
+<i class="fa-brands fa-twitter"></i>
+                    Twitter
+                  </span>
+</a>
+<a class="nav-dropdown-item" href="https://discord.gg/tdtYvXjC4h">
+<span class="dropdown-title">
+<i class="fa-brands fa-discord"></i>
+                    Discord
+                  </span>
+</a>
+</div>
+</div>
+</li>
+<li>
+<a href="https://qdrant.tech/" target="_blank">Qdrant</a>
+</li>
+<li>
+<a href="https://github.com/qdrant/qdrant_client" target="_blank">
+<i class="fa-brands fa-github"></i>
+              GitHub
+            </a>
+</li>
+</ul>
+</div>
+<a class="main-menu-open-button" data-behavior="open-mobile-menu" href="#"></a>
+</div>
+</div>
+</div>
+<body class="pytorch-body">
+<div class="table-of-contents-link-wrapper">
+<span>Table of Contents</span>
+<a class="toggle-table-of-contents" data-behavior="toggle-table-of-contents" href="#"></a>
+</div>
+<nav class="pytorch-left-menu" data-toggle="wy-nav-shift" id="pytorch-left-menu">
+<div class="pytorch-side-scroll">
+<div aria-label="main navigation" class="pytorch-menu pytorch-menu-vertical" data-spy="affix" role="navigation">
+<div class="pytorch-left-menu-search">
+<div role="search">
+<form action="search.html" class="wy-form" id="rtd-search-form" method="get">
+<input name="q" placeholder="Search Docs" type="text"/>
+<input name="check_keywords" type="hidden" value="yes"/>
+<input name="area" type="hidden" value="default"/>
+</form>
+</div>
+</div>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.http.models.models.html">Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.http.exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.qdrant_client.html">QdrantClient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.async_qdrant_client.html">AsyncQdrantClient</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">FastEmbed Mixin</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Complete Docs</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="qdrant_client.html">Complete Client API Docs</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="pytorch-container">
+<div class="pytorch-page-level-bar" id="pytorch-page-level-bar">
+<div class="pytorch-breadcrumbs-wrapper">
+<div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="pytorch-breadcrumbs">
+<li>
+<a href="index.html">
+            Docs
+        </a> &gt;
+      </li>
+<li>qdrant_client.qdrant_fastembed module</li>
+<li class="pytorch-breadcrumbs-aside">
+<a href="_sources/qdrant_client.qdrant_fastembed.rst.txt" rel="nofollow"><img src="_static/images/view-page-source-icon.svg"/></a>
+</li>
+</ul>
+</div>
+</div>
+<div class="pytorch-shortcuts-wrapper" id="pytorch-shortcuts-wrapper">
+          Shortcuts
+        </div>
+</div>
+<section class="pytorch-content-wrap" data-toggle="wy-nav-shift" id="pytorch-content-wrap">
+<div class="pytorch-content-left">
+<div class="rst-content">
+<div class="main-content" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<article class="pytorch-article" id="pytorch-article" itemprop="articleBody">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed module"></a><section id="module-qdrant_client.qdrant_fastembed">
+<span id="qdrant-client-qdrant-fastembed-module"></span><a class="dashAnchor" name="//apple_ref/cpp/Module/qdrant_client.qdrant_fastembed"></a><h1>qdrant_client.qdrant_fastembed module<a class="headerlink" href="#module-qdrant_client.qdrant_fastembed" title="Permalink to this heading">¶</a></h1>
+<dl class="py class">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">QdrantFastembedMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ModelSchemaParser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_local_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/qdrant_client.qdrant_fastembed.QdrantFastembedMixin"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="qdrant_client.client_base.html#qdrant_client.client_base.QdrantBase" title="qdrant_client.client_base.QdrantBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">QdrantBase</span></code></a></p>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.add"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collection_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">documents</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">UUID</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">32</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parallel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.add"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.add"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.add" title="Permalink to this definition">¶</a></dt>
+<dd><p>Adds text documents into qdrant collection.
+If collection does not exist, it will be created with default parameters.
+Metadata in combination with documents will be added as payload.
+Documents will be embedded using the specified embedding model.</p>
+<p>If you want to use your own vectors, use <cite>upsert</cite> method instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>collection_name</strong> (<em>str</em>) – Name of the collection to add documents to.</p></li>
+<li><p><strong>documents</strong> (<em>Iterable</em><em>[</em><em>str</em><em>]</em>) – List of documents to embed and add to the collection.</p></li>
+<li><p><strong>metadata</strong> (<em>Iterable</em><em>[</em><em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – List of metadata dicts. Defaults to None.</p></li>
+<li><p><strong>ids</strong> (<em>Iterable</em><em>[</em><em>models.ExtendedPointId</em><em>]</em><em>, </em><em>optional</em>) – List of ids to assign to documents.
+If not specified, UUIDs will be generated. Defaults to None.</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em><em>, </em><em>optional</em>) – How many documents to embed and upload in single request. Defaults to 32.</p></li>
+<li><p><strong>parallel</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – How many parallel workers to use for embedding. Defaults to None.
+If number is specified, data-parallel process will be used.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ImportError</strong> – If fastembed is not installed.</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of IDs of added documents. If no ids provided, UUIDs will be randomly generated on client side.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_embedding_size"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_embedding_size">
+<span class="sig-name descname"><span class="pre">get_embedding_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.get_embedding_size"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_embedding_size"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_embedding_size" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get the size of the embeddings produced by the specified model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model_name</strong> – optional, the name of the model to get the embedding size for. If None, the default model will
+be used.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>int</em> – the size of the embeddings produced by the model.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If sparse model name is passed or model is not found in the supported models.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_fastembed_sparse_vector_params"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_fastembed_sparse_vector_params">
+<span class="sig-name descname"><span class="pre">get_fastembed_sparse_vector_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">on_disk</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modifier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.Modifier" title="qdrant_client.http.models.models.Modifier"><span class="pre">Modifier</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.SparseVectorParams" title="qdrant_client.http.models.models.SparseVectorParams"><span class="pre">SparseVectorParams</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.get_fastembed_sparse_vector_params"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_fastembed_sparse_vector_params"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_fastembed_sparse_vector_params" title="Permalink to this definition">¶</a></dt>
+<dd><p>Generates vector configuration, compatible with fastembed sparse models.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>on_disk</strong> – if True, vectors will be stored on disk. If None, default value will be used.</p></li>
+<li><p><strong>modifier</strong> – Sparse vector queries modifier. E.g. Modifier.IDF for idf-based rescoring. Default: None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configuration for <cite>vectors_config</cite> argument in <cite>create_collection</cite> method.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_fastembed_vector_params"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_fastembed_vector_params">
+<span class="sig-name descname"><span class="pre">get_fastembed_vector_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">on_disk</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantization_config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.ScalarQuantization" title="qdrant_client.http.models.models.ScalarQuantization"><span class="pre">ScalarQuantization</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.ProductQuantization" title="qdrant_client.http.models.models.ProductQuantization"><span class="pre">ProductQuantization</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.BinaryQuantization" title="qdrant_client.http.models.models.BinaryQuantization"><span class="pre">BinaryQuantization</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hnsw_config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.HnswConfigDiff" title="qdrant_client.http.models.models.HnswConfigDiff"><span class="pre">HnswConfigDiff</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.VectorParams" title="qdrant_client.http.models.models.VectorParams"><span class="pre">VectorParams</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.get_fastembed_vector_params"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_fastembed_vector_params"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_fastembed_vector_params" title="Permalink to this definition">¶</a></dt>
+<dd><p>Generates vector configuration, compatible with fastembed models.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>on_disk</strong> – if True, vectors will be stored on disk. If None, default value will be used.</p></li>
+<li><p><strong>quantization_config</strong> – Quantization configuration. If None, quantization will be disabled.</p></li>
+<li><p><strong>hnsw_config</strong> – HNSW configuration. If None, default configuration will be used.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configuration for <cite>vectors_config</cite> argument in <cite>create_collection</cite> method.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_sparse_vector_field_name"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_sparse_vector_field_name">
+<span class="sig-name descname"><span class="pre">get_sparse_vector_field_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.get_sparse_vector_field_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_sparse_vector_field_name"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_sparse_vector_field_name" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns name of the vector field in qdrant collection, used by current fastembed model.
+:returns: Name of the vector field.</p>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_vector_field_name"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_vector_field_name">
+<span class="sig-name descname"><span class="pre">get_vector_field_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.get_vector_field_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_vector_field_name"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_vector_field_name" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns name of the vector field in qdrant collection, used by current fastembed model.
+:returns: Name of the vector field.</p>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_image_models"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_image_models">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">list_image_models</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.Distance" title="qdrant_client.http.models.models.Distance"><span class="pre">Distance</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.list_image_models"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_image_models"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_image_models" title="Permalink to this definition">¶</a></dt>
+<dd><p>Lists the supported image dense models.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict[str, tuple[int, models.Distance]]</em> – A dict of model names, their dimensions and distance metrics.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_late_interaction_multimodal_models"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_late_interaction_multimodal_models">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">list_late_interaction_multimodal_models</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.Distance" title="qdrant_client.http.models.models.Distance"><span class="pre">Distance</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.list_late_interaction_multimodal_models"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_late_interaction_multimodal_models"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_late_interaction_multimodal_models" title="Permalink to this definition">¶</a></dt>
+<dd><p>Lists the supported late interaction multimodal models.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict[str, tuple[int, models.Distance]]</em> – A dict of model names, their dimensions and distance metrics.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_late_interaction_text_models"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_late_interaction_text_models">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">list_late_interaction_text_models</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.Distance" title="qdrant_client.http.models.models.Distance"><span class="pre">Distance</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.list_late_interaction_text_models"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_late_interaction_text_models"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_late_interaction_text_models" title="Permalink to this definition">¶</a></dt>
+<dd><p>Lists the supported late interaction text models.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict[str, tuple[int, models.Distance]]</em> – A dict of model names, their dimensions and distance metrics.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_sparse_models"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_sparse_models">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">list_sparse_models</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.list_sparse_models"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_sparse_models"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_sparse_models" title="Permalink to this definition">¶</a></dt>
+<dd><p>Lists the supported sparse text models.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict[str, dict[str, Any]]</em> – A dict of model names and their descriptions.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_text_models"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_text_models">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">list_text_models</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.Distance" title="qdrant_client.http.models.models.Distance"><span class="pre">Distance</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.list_text_models"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_text_models"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_text_models" title="Permalink to this definition">¶</a></dt>
+<dd><p>Lists the supported dense text models.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict[str, tuple[int, models.Distance]]</em> – A dict of model names, their dimensions and distance metrics.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.query"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.query">
+<span class="sig-name descname"><span class="pre">query</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collection_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query_text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query_filter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.Filter" title="qdrant_client.http.models.models.Filter"><span class="pre">Filter</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="qdrant_client.fastembed_common.html#qdrant_client.fastembed_common.QueryResponse" title="qdrant_client.fastembed_common.QueryResponse"><span class="pre">QueryResponse</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.query"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.query"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.query" title="Permalink to this definition">¶</a></dt>
+<dd><p>Search for documents in a collection.
+This method automatically embeds the query text using the specified embedding model.
+If you want to use your own query vector, use <cite>search</cite> method instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>collection_name</strong> – Collection to search in</p></li>
+<li><p><strong>query_text</strong> – Text to search for. This text will be embedded using the specified embedding model.
+And then used as a query vector.</p></li>
+<li><p><strong>query_filter</strong> – <ul>
+<li><p>Exclude vectors which doesn’t fit given conditions.</p></li>
+<li><p>If <cite>None</cite> - search among all vectors</p></li>
+</ul>
+</p></li>
+<li><p><strong>limit</strong> – How many results return</p></li>
+<li><p><strong>**kwargs</strong> – Additional search parameters. See <cite>qdrant_client.models.QueryRequest</cite> for details.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>list[types.ScoredPoint]</em> – List of scored points.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.query_batch"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.query_batch">
+<span class="sig-name descname"><span class="pre">query_batch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collection_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query_texts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query_filter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.Filter" title="qdrant_client.http.models.models.Filter"><span class="pre">Filter</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="qdrant_client.fastembed_common.html#qdrant_client.fastembed_common.QueryResponse" title="qdrant_client.fastembed_common.QueryResponse"><span class="pre">QueryResponse</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.query_batch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.query_batch"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.query_batch" title="Permalink to this definition">¶</a></dt>
+<dd><p>Search for documents in a collection with batched query.
+This method automatically embeds the query text using the specified embedding model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>collection_name</strong> – Collection to search in</p></li>
+<li><p><strong>query_texts</strong> – A list of texts to search for. Each text will be embedded using the specified embedding model.
+And then used as a query vector for a separate search requests.</p></li>
+<li><p><strong>query_filter</strong> – <ul>
+<li><p>Exclude vectors which doesn’t fit given conditions.</p></li>
+<li><p>If <cite>None</cite> - search among all vectors</p></li>
+</ul>
+<p>This filter will be applied to all search requests.</p>
+</p></li>
+<li><p><strong>limit</strong> – How many results return</p></li>
+<li><p><strong>**kwargs</strong> – Additional search parameters. See <cite>qdrant_client.models.QueryRequest</cite> for details.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>list[list[QueryResponse]]</em> – List of lists of responses for each query text.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.set_model"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.set_model">
+<span class="sig-name descname"><span class="pre">set_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">embedding_model_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cuda</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lazy_load</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.set_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.set_model"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.set_model" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set embedding model to use for encoding documents and queries.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>embedding_model_name</strong> – One of the supported embedding models. See <cite>SUPPORTED_EMBEDDING_MODELS</cite> for details.</p></li>
+<li><p><strong>max_length</strong> (<em>int</em><em>, </em><em>optional</em>) – Deprecated. Defaults to None.</p></li>
+<li><p><strong>cache_dir</strong> (<em>str</em><em>, </em><em>optional</em>) – The path to the cache directory.
+Can be set using the <cite>FASTEMBED_CACHE_PATH</cite> env variable.
+Defaults to <cite>fastembed_cache</cite> in the system’s temp directory.</p></li>
+<li><p><strong>threads</strong> (<em>int</em><em>, </em><em>optional</em>) – The number of threads single onnxruntime session can use. Defaults to None.</p></li>
+<li><p><strong>providers</strong> – The list of onnx providers (with or without options) to use. Defaults to None.
+Example configuration:
+<a class="reference external" href="https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#configuration-options">https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#configuration-options</a></p></li>
+<li><p><strong>cuda</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to use cuda for inference. Mutually exclusive with <cite>providers</cite>
+Defaults to False.</p></li>
+<li><p><strong>device_ids</strong> (<em>Optional</em><em>[</em><em>list</em><em>[</em><em>int</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – The list of device ids to use for data parallel processing in
+workers. Should be used with <cite>cuda=True</cite>, mutually exclusive with <cite>providers</cite>. Defaults to None.</p></li>
+<li><p><strong>lazy_load</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to load the model during class initialization or on demand.
+Should be set to True when using multiple-gpu and parallel encoding. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If embedding model is not supported.</p></li>
+<li><p><strong>ImportError</strong> – If fastembed is not installed.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.set_sparse_model"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.set_sparse_model">
+<span class="sig-name descname"><span class="pre">set_sparse_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">embedding_model_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threads</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cuda</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lazy_load</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/qdrant_client/qdrant_fastembed.html#QdrantFastembedMixin.set_sparse_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.set_sparse_model"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.set_sparse_model" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set sparse embedding model to use for hybrid search over documents in combination with dense embeddings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>embedding_model_name</strong> – One of the supported sparse embedding models. See <cite>SUPPORTED_SPARSE_EMBEDDING_MODELS</cite> for details.
+If None, sparse embeddings will not be used.</p></li>
+<li><p><strong>cache_dir</strong> (<em>str</em><em>, </em><em>optional</em>) – The path to the cache directory.
+Can be set using the <cite>FASTEMBED_CACHE_PATH</cite> env variable.
+Defaults to <cite>fastembed_cache</cite> in the system’s temp directory.</p></li>
+<li><p><strong>threads</strong> (<em>int</em><em>, </em><em>optional</em>) – The number of threads single onnxruntime session can use. Defaults to None.</p></li>
+<li><p><strong>providers</strong> – The list of onnx providers (with or without options) to use. Defaults to None.
+Example configuration:
+<a class="reference external" href="https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#configuration-options">https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#configuration-options</a></p></li>
+<li><p><strong>cuda</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to use cuda for inference. Mutually exclusive with <cite>providers</cite>
+Defaults to False.</p></li>
+<li><p><strong>device_ids</strong> (<em>Optional</em><em>[</em><em>list</em><em>[</em><em>int</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – The list of device ids to use for data parallel processing in
+workers. Should be used with <cite>cuda=True</cite>, mutually exclusive with <cite>providers</cite>. Defaults to None.</p></li>
+<li><p><strong>lazy_load</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to load the model during class initialization or on demand.
+Should be set to True when using multiple-gpu and parallel encoding. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If embedding model is not supported.</p></li>
+<li><p><strong>ImportError</strong> – If fastembed is not installed.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py attribute">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.DEFAULT_BATCH_SIZE"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.DEFAULT_BATCH_SIZE">
+<span class="sig-name descname"><span class="pre">DEFAULT_BATCH_SIZE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></em><a class="dashAnchor" name="//apple_ref/cpp/Attribute/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.DEFAULT_BATCH_SIZE"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.DEFAULT_BATCH_SIZE" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+<dl class="py attribute">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.DEFAULT_EMBEDDING_MODEL"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.DEFAULT_EMBEDDING_MODEL">
+<span class="sig-name descname"><span class="pre">DEFAULT_EMBEDDING_MODEL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'BAAI/bge-small-en'</span></em><a class="dashAnchor" name="//apple_ref/cpp/Attribute/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.DEFAULT_EMBEDDING_MODEL"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.DEFAULT_EMBEDDING_MODEL" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+<dl class="py property">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.embedding_model_name"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.embedding_model_name">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">embedding_model_name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="dashAnchor" name="//apple_ref/cpp/Property/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.embedding_model_name"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.embedding_model_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+<dl class="py property">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.sparse_embedding_model_name"></a><dt class="sig sig-object py" id="qdrant_client.qdrant_fastembed.QdrantFastembedMixin.sparse_embedding_model_name">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sparse_embedding_model_name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="dashAnchor" name="//apple_ref/cpp/Property/qdrant_client.qdrant_fastembed.QdrantFastembedMixin.sparse_embedding_model_name"></a><a class="headerlink" href="#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.sparse_embedding_model_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+</dd></dl>
+</section>
+</article>
+</div>
+<footer class="pb-3">
+<div aria-label="footer navigation" class="rst-footer-buttons" role="navigation">
+<a accesskey="n" class="btn btn-neutral float-right" href="qdrant_client.html" rel="next" title="qdrant_client package">Next <img class="next-page" src="_static/images/chevron-right-orange.svg"/></a>
+<a accesskey="p" class="btn btn-neutral" href="qdrant_client.async_qdrant_client.html" rel="prev" title="qdrant_client.async_qdrant_client module"><img class="previous-page" src="_static/images/chevron-right-orange.svg"/> Previous</a>
+</div>
+<hr/>
+<div role="contentinfo">
+<p>
+        © Copyright 2026, Qdrant Client Authors.
+
+    </p>
+</div>
+<div>
+        Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+      </div>
+</footer>
+</div>
+</div>
+<div class="pytorch-content-right" id="pytorch-content-right">
+<div class="pytorch-right-menu" id="pytorch-right-menu">
+<div class="pytorch-side-scroll" id="pytorch-side-scroll-right">
+<ul>
+<li><a class="reference internal" href="#">qdrant_client.qdrant_fastembed module</a></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script data-url_root="./" id="documentation_options" src="_static/documentation_options.js" type="text/javascript"></script>
+<script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+<script src="_static/jquery.js"></script>
+<script src="_static/underscore.js"></script>
+<script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+<script src="_static/doctools.js"></script>
+<script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+<script src="_static/js/vendor/popper.min.js" type="text/javascript"></script>
+<script src="_static/js/vendor/bootstrap.min.js" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/list.js/1.5.0/list.min.js"></script>
+<script src="_static/js/theme.js" type="text/javascript"></script>
+<script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+<!-- Begin Footer -->
+<div class="container-fluid docs-tutorials-resources" id="docs-tutorials-resources">
+<div class="container">
+<div class="row">
+<div class="col-md-4 text-center">
+<h2>Qdrant</h2>
+<p>Learn more about Qdrant vector search project and ecosystem</p>
+<a class="with-right-arrow" href="https://qdrant.tech/">Discover Qdrant</a>
+</div>
+<div class="col-md-4 text-center">
+<h2>Similarity Learning</h2>
+<p>Explore practical problem solving with Similarity Learning</p>
+<a class="with-right-arrow" href="https://qdrant.tech/articles/">Learn Similarity Learning</a>
+</div>
+<div class="col-md-4 text-center">
+<h2>Community</h2>
+<p>Find people dealing with similar problems and get answers to your questions</p>
+<a class="with-right-arrow" href="https://discord.gg/tdtYvXjC4h">Join Community</a>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container footer-container">
+<div class="footer-logo-wrapper">
+<a class="footer-logo" href="/">
+<img class="call-to-action-img" src="_static/images/logo.svg">
+</img></a>
+</div>
+<div class="footer-links-wrapper">
+<div class="footer-links-col">
+<ul>
+<li class="list-title"><a href="https://qdrant.tech/">Qdrant</a></li>
+<li><a href="https://qdrant.tech/">Ecosystem</a></li>
+<li><a href="https://qdrant.tech/blog/">Blog</a></li>
+<li><a href="https://discord.gg/tdtYvXjC4h" target="_blank">Community</a></li>
+</ul>
+</div>
+<div class="footer-links-col">
+<ul>
+<li class="list-title">Resources</li>
+<li><a href="https://qdrant.tech/solutions/">Demos</a></li>
+<li><a href="https://qdrant.tech/articles/">Articles</a></li>
+<li><a href="https://qdrant.tech/use-cases/">Use-Cases</a></li>
+</ul>
+</div>
+<div class="footer-links-col follow-us-col">
+<ul>
+<li class="list-title">Stay Connected</li>
+<li>
+<div id="mc_embed_signup">
+<form action="https://tech.us1.list-manage.com/subscribe/post?u=69617d79374ac6280dd2230b2&amp;id=acb2b876fc" class="email-subscribe-form validate" id="mc-embedded-subscribe-form" method="post" name="mc-embedded-subscribe-form" novalidate="" target="_blank">
+<div class="email-subscribe-form-fields-wrapper" id="mc_embed_signup_scroll">
+<div class="mc-field-group">
+<label for="mce-EMAIL" style="display:none;">Email Address</label>
+<input class="required email" id="mce-EMAIL" name="EMAIL" placeholder="Email Address" type="email" value=""/>
+</div>
+<div class="clear" id="mce-responses">
+<div class="response" id="mce-error-response" style="display:none"></div>
+<div class="response" id="mce-success-response" style="display:none"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: -5000px;"><input name="b_75419c71fe0a935e53dfa4a3f_91d0dccd39" tabindex="-1" type="text" value=""/></div>
+<div class="clear">
+<input class="button email-subscribe-button" id="mc-embedded-subscribe" name="subscribe" type="submit" value=""/>
+</div>
+</div>
+</form>
+</div>
+</li>
+</ul>
+<div class="footer-social-icons">
+<a class="linkedin" href="https://www.linkedin.com/company/qdrant/" target="_blank">
+<i class="fa-brands fa-linkedin-in"></i>
+</a>
+<a class="twitter" href="https://twitter.com/qdrant_engine" target="_blank">
+<i class="fa-brands fa-twitter"></i>
+</a>
+<a class="discord" href="https://discord.gg/tdtYvXjC4h" target="_blank">
+<i class="fa-brands fa-discord"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<div class="cookie-banner-wrapper">
+<div class="container">
+<p class="gdpr-notice">To analyze traffic and optimize your experience, we serve cookies on this site. By clicking or navigating, you agree to allow our usage of cookies. Read our <a href="https://qdrant.tech/legal/privacy-policy/">Privacy Policy</a>.</p>
+<img class="close-button" src="_static/images/qdrant-x.svg"/>
+</div>
+</div>
+<!-- End Footer -->
+<!-- Begin Mobile Menu -->
+<div class="mobile-main-menu">
+<div class="container-fluid">
+<div class="container">
+<div class="mobile-main-menu-header-container">
+<a aria-label="Logo" class="header-logo" href="/"></a>
+<a class="main-menu-close-button" data-behavior="close-mobile-menu" href="#"></a>
+</div>
+</div>
+</div>
+<div class="mobile-main-menu-links-container">
+<div class="main-menu">
+<ul>
+<li>
+<a href="/">Get Started</a>
+</li>
+<li>
+<a href="https://qdrant.tech/blog/">Blog</a>
+</li>
+<li class="active">
+            Community
+          </li>
+<li>
+<ul class="resources-mobile-menu-items">
+<li>
+<a class="nav-dropdown-item" href="https://www.linkedin.com/company/qdrant/">
+<span class="dropdown-title">
+<i class="fa-brands fa-linkedin"></i>
+                    Linkedin
+                  </span>
+</a>
+</li>
+<li>
+<a class="nav-dropdown-item" href="https://twitter.com/qdrant_engine" target="_blank">
+<span class="dropdown-title">
+<i class="fa-brands fa-twitter"></i>
+                    Twitter
+                  </span>
+</a>
+</li>
+<li>
+<a class="nav-dropdown-item" href="https://discord.gg/tdtYvXjC4h">
+<span class="dropdown-title">
+<i class="fa-brands fa-discord"></i>
+                    Discord
+                  </span>
+</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="https://github.com/qdrant/qdrant_client">Github</a>
+</li>
+<li>
+<a href="https://qdrant.tech/">Qdrant</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- End Mobile Menu -->
+<script src="_static/js/vendor/anchor.min.js" type="text/javascript"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+      mobileMenu.bind();
+      mobileTOC.bind();
+      pytorchAnchors.bind();
+      sideMenus.bind();
+      scrollToAnchor.bind();
+      highlightNavigation.bind();
+      mainMenuDropdown.bind();
+      filterTags.bind();
+
+      // Add class to links that have code blocks, since we cannot create links in code blocks
+      $("article.pytorch-article a span.pre").each(function(e) {
+        $(this).closest("a").addClass("has-code");
+      });
+    })                                                                                         
+  </script>
+</body>
+</html>

@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+<head>
+<meta charset="utf-8"/>
+<meta content="Docutils 0.18.1: http://docutils.sourceforge.net/" name="generator">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quickstart — Qdrant Client  documentation</title>
+<link href="_static/images/favicon.ico" rel="shortcut icon"/>
+<link href="_static/css/theme.css" rel="stylesheet" type="text/css"/>
+<link href="_static/css/font_awesome_all.min.css" rel="stylesheet" type="text/css"/>
+<!-- <link rel="stylesheet" href="_static/pygments.css" type="text/css" /> -->
+<link href="_static/pygments.css" rel="stylesheet" type="text/css"/>
+<link href="_static/css/theme.css" rel="stylesheet" type="text/css"/>
+<link href="_static/nbsphinx-code-cells.css" rel="stylesheet" type="text/css"/>
+<link href="genindex.html" rel="index" title="Index"/>
+<link href="search.html" rel="search" title="Search"/>
+<link href="qdrant_client.http.models.models.html" rel="next" title="qdrant_client.http.models.models module"/>
+<link href="index.html" rel="prev" title="Qdrant Python Client Documentation"/>
+<script src="_static/js/modernizr.min.js"></script>
+<!-- Preload the theme fonts -->
+<link as="font" crossorigin="anonymous" href="_static/fonts/FreightSans/freight-sans-book.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/FreightSans/freight-sans-medium.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/IBMPlexMono/IBMPlexMono-Medium.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/FreightSans/freight-sans-bold.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/FreightSans/freight-sans-medium-italic.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/IBMPlexMono/IBMPlexMono-SemiBold.woff2" rel="preload" type="font/woff2"/>
+<!-- Preload the katex fonts -->
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Math-Italic.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Main-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Main-Bold.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size1-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size4-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size2-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size3-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Caligraphic-Regular.woff2" rel="preload" type="font/woff2"/>
+<script crossorigin="anonymous" defer="" integrity="sha384-xBXmu0dk1bEoiwd71wOonQLyH+VpgR1XcDH3rtxrLww5ajNTuMvBdL5SOiFZnNdp" src="https://use.fontawesome.com/releases/v6.1.1/js/all.js"></script>
+</meta></head>
+<div class="container-fluid header-holder tutorials-header" id="header-holder">
+<div class="container">
+<div class="header-container">
+<a aria-label="Logo" class="header-logo" href="/">
+<img class="call-to-action-img" src="_static/images/logo.svg"/>
+</a>
+<div class="main-menu">
+<ul>
+<li>
+<a href="/">Get Started</a>
+</li>
+<li>
+<a href="https://qdrant.tech/blog/" target="_blank">Blog</a>
+</li>
+<li class="mr-4">
+<div class="resources-dropdown" data-toggle="resources-dropdown" id="resourcesDropdownButton">
+<a class="resource-option with-down-arrow">
+                Community
+              </a>
+<div class="resources-dropdown-menu">
+<a class="nav-dropdown-item" href="https://www.linkedin.com/company/qdrant/">
+<span class="dropdown-title">
+<i class="fa-brands fa-linkedin"></i>
+                    Linkedin
+                  </span>
+</a>
+<a class="nav-dropdown-item" href="https://twitter.com/qdrant_engine" target="_blank">
+<span class="dropdown-title">
+<i class="fa-brands fa-twitter"></i>
+                    Twitter
+                  </span>
+</a>
+<a class="nav-dropdown-item" href="https://discord.gg/tdtYvXjC4h">
+<span class="dropdown-title">
+<i class="fa-brands fa-discord"></i>
+                    Discord
+                  </span>
+</a>
+</div>
+</div>
+</li>
+<li>
+<a href="https://qdrant.tech/" target="_blank">Qdrant</a>
+</li>
+<li>
+<a href="https://github.com/qdrant/qdrant_client" target="_blank">
+<i class="fa-brands fa-github"></i>
+              GitHub
+            </a>
+</li>
+</ul>
+</div>
+<a class="main-menu-open-button" data-behavior="open-mobile-menu" href="#"></a>
+</div>
+</div>
+</div>
+<body class="pytorch-body">
+<div class="table-of-contents-link-wrapper">
+<span>Table of Contents</span>
+<a class="toggle-table-of-contents" data-behavior="toggle-table-of-contents" href="#"></a>
+</div>
+<nav class="pytorch-left-menu" data-toggle="wy-nav-shift" id="pytorch-left-menu">
+<div class="pytorch-side-scroll">
+<div aria-label="main navigation" class="pytorch-menu pytorch-menu-vertical" data-spy="affix" role="navigation">
+<div class="pytorch-left-menu-search">
+<div role="search">
+<form action="search.html" class="wy-form" id="rtd-search-form" method="get">
+<input name="q" placeholder="Search Docs" type="text"/>
+<input name="check_keywords" type="hidden" value="yes"/>
+<input name="area" type="hidden" value="default"/>
+</form>
+</div>
+</div>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.http.models.models.html">Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.http.exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.qdrant_client.html">QdrantClient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.async_qdrant_client.html">AsyncQdrantClient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.qdrant_fastembed.html">FastEmbed Mixin</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Complete Docs</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.html">Complete Client API Docs</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="pytorch-container">
+<div class="pytorch-page-level-bar" id="pytorch-page-level-bar">
+<div class="pytorch-breadcrumbs-wrapper">
+<div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="pytorch-breadcrumbs">
+<li>
+<a href="index.html">
+            Docs
+        </a> &gt;
+      </li>
+<li>Quickstart</li>
+<li class="pytorch-breadcrumbs-aside">
+<a href="_sources/quickstart.ipynb.txt" rel="nofollow"><img src="_static/images/view-page-source-icon.svg"/></a>
+</li>
+</ul>
+</div>
+</div>
+<div class="pytorch-shortcuts-wrapper" id="pytorch-shortcuts-wrapper">
+          Shortcuts
+        </div>
+</div>
+<section class="pytorch-content-wrap" data-toggle="wy-nav-shift" id="pytorch-content-wrap">
+<div class="pytorch-content-left">
+<div class="rst-content">
+<div class="main-content" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<article class="pytorch-article" id="pytorch-article" itemprop="articleBody">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Quickstart"></a><section id="Quickstart">
+<h1>Quickstart<a class="headerlink" href="#Quickstart" title="Permalink to this heading">¶</a></h1>
+<p>We’ll cover the following here:</p>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Installation"></a><section id="Installation">
+<h2>Installation<a class="headerlink" href="#Installation" title="Permalink to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Installation with fastembed</p></li>
+<li><p>Installation without fastembed</p></li>
+</ol>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Embedding, Inserting and Querying"></a><section id="Embedding,-Inserting-and-Querying">
+<h2>Embedding, Inserting and Querying<a class="headerlink" href="#Embedding,-Inserting-and-Querying" title="Permalink to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">add</span></code> and <code class="docutils literal notranslate"><span class="pre">query</span></code> with fastembed</p></li>
+<li><p>Qdrant without fastembed: Points, upsert and query</p></li>
+</ol>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Installation"></a><section id="id1">
+<h2>Installation<a class="headerlink" href="#id1" title="Permalink to this heading">¶</a></h2>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Installation with fastembed"></a><section id="Installation-with-fastembed">
+<h3>Installation with fastembed<a class="headerlink" href="#Installation-with-fastembed" title="Permalink to this heading">¶</a></h3>
+<p>Qdrant’s Python client ships with FastEmbed, an optional dependency for embedding text without handling</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'qdrant-client[fastembed]'</span><span class="w"> </span>--quiet
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Initialize the Client"></a><section id="Initialize-the-Client">
+<h2>Initialize the Client<a class="headerlink" href="#Initialize-the-Client" title="Permalink to this heading">¶</a></h2>
+<p>We support 3 production options:</p>
+<ol class="arabic simple">
+<li><p>Qdrant <a class="reference external" href="https://qdrant.to/cloud?utm_source=docs&amp;utm_medium=website&amp;utm_campaign=python-docs&amp;utm_content=article&amp;utm_term=intro">Cloud</a> - Recommended for Getting Started</p></li>
+<li><p>Qdrant Managed Deployment with your Cloud Provider - Recommendeded for Enteprises</p></li>
+<li><p>Qdrant <a class="reference external" href="https://qdrant.tech/documentation/quick-start/">Self-Hosted with Docker</a> - Recommended for those with specific requirements</p></li>
+</ol>
+<p>In addition, Python client wraps <code class="docutils literal notranslate"><span class="pre">numpy</span></code> in a <code class="docutils literal notranslate"><span class="pre">:memory:</span></code> mode, which is useful for getting a feel of the client syntax.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">QdrantClient</span>
+
+<span class="c1"># client = QdrantClient(path="path/to/db")  # Persists changes to disk</span>
+<span class="c1"># or</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">QdrantClient</span><span class="p">(</span><span class="s2">":memory:"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Embedding, Inserting and Querying"></a><section id="id2">
+<h2>Embedding, Inserting and Querying<a class="headerlink" href="#id2" title="Permalink to this heading">¶</a></h2>
+<p>We’ll use the FastEmbed library to embed text without handling the embedding model.</p>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Embedding and Inserting"></a><section id="Embedding-and-Inserting">
+<h3>Embedding and Inserting<a class="headerlink" href="#Embedding-and-Inserting" title="Permalink to this heading">¶</a></h3>
+<p>We wrap the <code class="docutils literal notranslate"><span class="pre">Point</span></code> creation and insertion into a single API: <code class="docutils literal notranslate"><span class="pre">add</span></code> for convenience.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Prepare your documents, metadata, and IDs</span>
+<span class="n">docs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Qdrant has Langchain integrations"</span><span class="p">,</span> <span class="s2">"Qdrant also has Llama Index integrations"</span><span class="p">]</span>
+
+<span class="n">client</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+    <span class="n">collection_name</span><span class="o">=</span><span class="s2">"demo_collection"</span><span class="p">,</span>
+    <span class="n">documents</span><span class="o">=</span><span class="n">docs</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+['a3e23385a815464385a7589443f850db', 'd5bef7146f1541518cd767313f6569d5']
+</pre></div></div>
+</div>
+<p>If you’d like to add points with control over the metadata, you can use the <code class="docutils literal notranslate"><span class="pre">metadata</span></code> parameter. Here is a quick example:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Prepare your documents, metadata, and IDs</span>
+<span class="n">docs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Qdrant has Langchain integrations"</span><span class="p">,</span> <span class="s2">"Qdrant also has Llama Index integrations"</span><span class="p">]</span>
+<span class="n">metadata</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="s2">"Langchain-docs"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="s2">"Linkedin-docs"</span><span class="p">},</span>
+<span class="p">]</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="mi">42</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+
+<span class="c1"># Use the new add method</span>
+<span class="n">client</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+    <span class="n">collection_name</span><span class="o">=</span><span class="s2">"demo_collection"</span><span class="p">,</span>
+    <span class="n">documents</span><span class="o">=</span><span class="n">docs</span><span class="p">,</span>
+    <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+    <span class="n">ids</span><span class="o">=</span><span class="n">ids</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[42, 2]
+</pre></div></div>
+</div>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Querying with text directly"></a><section id="Querying-with-text-directly">
+<h3>Querying with text directly<a class="headerlink" href="#Querying-with-text-directly" title="Permalink to this heading">¶</a></h3>
+<p>At query time, we need to embed the incoming query and then search for the nearest neighbors. We can do this with the <code class="docutils literal notranslate"><span class="pre">query</span></code> API:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">search_result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+    <span class="n">collection_name</span><span class="o">=</span><span class="s2">"demo_collection"</span><span class="p">,</span>
+    <span class="n">query_text</span><span class="o">=</span><span class="s2">"This is a query document"</span><span class="p">,</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">1</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">search_result</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[QueryResponse(id=42, embedding=None, metadata={'document': 'Qdrant has Langchain integrations', 'source': 'Langchain-docs'}, document='Qdrant has Langchain integrations', score=0.8276550115796268)]
+</pre></div></div>
+</div>
+</section>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Qdrant without fastembed"></a><section id="Qdrant-without-fastembed">
+<h2>Qdrant without <code class="docutils literal notranslate"><span class="pre">fastembed</span></code><a class="headerlink" href="#Qdrant-without-fastembed" title="Permalink to this heading">¶</a></h2>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Collection"></a><section id="Collection">
+<h3>Collection<a class="headerlink" href="#Collection" title="Permalink to this heading">¶</a></h3>
+<p>A collection is a set of points with the same dimensionality and a similarity metric (e.g. Dot, Cosine) defined on it. We can create a collection with the <code class="docutils literal notranslate"><span class="pre">create_collection</span></code> method:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.http.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Distance</span><span class="p">,</span> <span class="n">VectorParams</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">client</span><span class="o">.</span><span class="n">collection_exists</span><span class="p">(</span><span class="s2">"test_collection"</span><span class="p">):</span>
+    <span class="n">client</span><span class="o">.</span><span class="n">create_collection</span><span class="p">(</span>
+            <span class="n">collection_name</span><span class="o">=</span><span class="s2">"test_collection"</span><span class="p">,</span>
+            <span class="n">vectors_config</span><span class="o">=</span><span class="n">VectorParams</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="n">Distance</span><span class="o">.</span><span class="n">DOT</span><span class="p">),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+<p>Notice that we didn’t have to explicitly create a collection with <code class="docutils literal notranslate"><span class="pre">fastembed</span></code>: If the collection exists already, we update or create a new one when using <code class="docutils literal notranslate"><span class="pre">add</span></code>.</p>
+</section>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Points"></a><section id="Points">
+<h2>Points<a class="headerlink" href="#Points" title="Permalink to this heading">¶</a></h2>
+<p>A point is a vector of floats with a unique identifier <code class="docutils literal notranslate"><span class="pre">id</span></code>. We can create a point with the <code class="docutils literal notranslate"><span class="pre">Point</span></code> API:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.http.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointStruct</span>
+
+<span class="n">operation_info</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">upsert</span><span class="p">(</span>
+    <span class="n">collection_name</span><span class="o">=</span><span class="s2">"test_collection"</span><span class="p">,</span>
+    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">points</span><span class="o">=</span><span class="p">[</span>
+        <span class="n">PointStruct</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">,</span> <span class="mf">0.76</span><span class="p">,</span> <span class="mf">0.74</span><span class="p">],</span> <span class="n">payload</span><span class="o">=</span><span class="p">{</span><span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Berlin"</span><span class="p">}),</span>
+        <span class="n">PointStruct</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.19</span><span class="p">,</span> <span class="mf">0.81</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.11</span><span class="p">],</span> <span class="n">payload</span><span class="o">=</span><span class="p">{</span><span class="s2">"city"</span><span class="p">:</span> <span class="s2">"London"</span><span class="p">}),</span>
+        <span class="n">PointStruct</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.36</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.47</span><span class="p">,</span> <span class="mf">0.94</span><span class="p">],</span> <span class="n">payload</span><span class="o">=</span><span class="p">{</span><span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Moscow"</span><span class="p">}),</span>
+        <span class="n">PointStruct</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.18</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">],</span> <span class="n">payload</span><span class="o">=</span><span class="p">{</span><span class="s2">"city"</span><span class="p">:</span> <span class="s2">"New York"</span><span class="p">}),</span>
+        <span class="n">PointStruct</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.24</span><span class="p">,</span> <span class="mf">0.18</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">],</span> <span class="n">payload</span><span class="o">=</span><span class="p">{</span><span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Beijing"</span><span class="p">}),</span>
+        <span class="n">PointStruct</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.11</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">],</span> <span class="n">payload</span><span class="o">=</span><span class="p">{</span><span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Mumbai"</span><span class="p">}),</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">operation_info</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+operation_id=0 status=&lt;UpdateStatus.COMPLETED: 'completed'&gt;
+</pre></div></div>
+</div>
+<p>This creation of <code class="docutils literal notranslate"><span class="pre">Points</span></code> is also abstracted away with the <code class="docutils literal notranslate"><span class="pre">add</span></code> API.</p>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Querying with Vector"></a><section id="Querying-with-Vector">
+<h3>Querying with Vector<a class="headerlink" href="#Querying-with-Vector" title="Permalink to this heading">¶</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">search_result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+    <span class="n">collection_name</span><span class="o">=</span><span class="s2">"test_collection"</span><span class="p">,</span>
+    <span class="n">query_vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.18</span><span class="p">,</span> <span class="mf">0.81</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.12</span><span class="p">],</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">1</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">search_result</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[ScoredPoint(id=2, version=0, score=1.2660000014305115, payload={'city': 'London'}, vector=None)]
+</pre></div></div>
+</div>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Querying with a Filter and Vector"></a><section id="Querying-with-a-Filter-and-Vector">
+<h3>Querying with a Filter and Vector<a class="headerlink" href="#Querying-with-a-Filter-and-Vector" title="Permalink to this heading">¶</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.http.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Filter</span><span class="p">,</span> <span class="n">FieldCondition</span><span class="p">,</span> <span class="n">MatchValue</span>
+
+<span class="n">search_result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+    <span class="n">collection_name</span><span class="o">=</span><span class="s2">"test_collection"</span><span class="p">,</span>
+    <span class="n">query_vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">],</span>
+    <span class="n">query_filter</span><span class="o">=</span><span class="n">Filter</span><span class="p">(</span>
+        <span class="n">must</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">FieldCondition</span><span class="p">(</span>
+                <span class="n">key</span><span class="o">=</span><span class="s2">"city"</span><span class="p">,</span>
+                <span class="n">match</span><span class="o">=</span><span class="n">MatchValue</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="s2">"London"</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="p">]</span>
+    <span class="p">),</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">1</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">search_result</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[ScoredPoint(id=2, version=0, score=0.8709999993443489, payload={'city': 'London'}, vector=None)]
+</pre></div></div>
+</div>
+</section>
+</section>
+</section>
+</article>
+</div>
+<footer class="pb-3">
+<div aria-label="footer navigation" class="rst-footer-buttons" role="navigation">
+<a accesskey="n" class="btn btn-neutral float-right" href="qdrant_client.http.models.models.html" rel="next" title="qdrant_client.http.models.models module">Next <img class="next-page" src="_static/images/chevron-right-orange.svg"/></a>
+<a accesskey="p" class="btn btn-neutral" href="index.html" rel="prev" title="Qdrant Python Client Documentation"><img class="previous-page" src="_static/images/chevron-right-orange.svg"/> Previous</a>
+</div>
+<hr/>
+<div role="contentinfo">
+<p>
+        © Copyright 2026, Qdrant Client Authors.
+
+    </p>
+</div>
+<div>
+        Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+      </div>
+</footer>
+</div>
+</div>
+<div class="pytorch-content-right" id="pytorch-content-right">
+<div class="pytorch-right-menu" id="pytorch-right-menu">
+<div class="pytorch-side-scroll" id="pytorch-side-scroll-right">
+<ul>
+<li><a class="reference internal" href="#">Quickstart</a><ul>
+<li><a class="reference internal" href="#Installation">Installation</a></li>
+<li><a class="reference internal" href="#Embedding,-Inserting-and-Querying">Embedding, Inserting and Querying</a></li>
+<li><a class="reference internal" href="#id1">Installation</a><ul>
+<li><a class="reference internal" href="#Installation-with-fastembed">Installation with fastembed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#Initialize-the-Client">Initialize the Client</a></li>
+<li><a class="reference internal" href="#id2">Embedding, Inserting and Querying</a><ul>
+<li><a class="reference internal" href="#Embedding-and-Inserting">Embedding and Inserting</a></li>
+<li><a class="reference internal" href="#Querying-with-text-directly">Querying with text directly</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#Qdrant-without-fastembed">Qdrant without <code class="docutils literal notranslate"><span class="pre">fastembed</span></code></a><ul>
+<li><a class="reference internal" href="#Collection">Collection</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#Points">Points</a><ul>
+<li><a class="reference internal" href="#Querying-with-Vector">Querying with Vector</a></li>
+<li><a class="reference internal" href="#Querying-with-a-Filter-and-Vector">Querying with a Filter and Vector</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script data-url_root="./" id="documentation_options" src="_static/documentation_options.js" type="text/javascript"></script>
+<script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+<script src="_static/jquery.js"></script>
+<script src="_static/underscore.js"></script>
+<script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+<script src="_static/doctools.js"></script>
+<script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+<script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="_static/js/vendor/popper.min.js" type="text/javascript"></script>
+<script src="_static/js/vendor/bootstrap.min.js" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/list.js/1.5.0/list.min.js"></script>
+<script src="_static/js/theme.js" type="text/javascript"></script>
+<script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+<!-- Begin Footer -->
+<div class="container-fluid docs-tutorials-resources" id="docs-tutorials-resources">
+<div class="container">
+<div class="row">
+<div class="col-md-4 text-center">
+<h2>Qdrant</h2>
+<p>Learn more about Qdrant vector search project and ecosystem</p>
+<a class="with-right-arrow" href="https://qdrant.tech/">Discover Qdrant</a>
+</div>
+<div class="col-md-4 text-center">
+<h2>Similarity Learning</h2>
+<p>Explore practical problem solving with Similarity Learning</p>
+<a class="with-right-arrow" href="https://qdrant.tech/articles/">Learn Similarity Learning</a>
+</div>
+<div class="col-md-4 text-center">
+<h2>Community</h2>
+<p>Find people dealing with similar problems and get answers to your questions</p>
+<a class="with-right-arrow" href="https://discord.gg/tdtYvXjC4h">Join Community</a>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container footer-container">
+<div class="footer-logo-wrapper">
+<a class="footer-logo" href="/">
+<img class="call-to-action-img" src="_static/images/logo.svg">
+</img></a>
+</div>
+<div class="footer-links-wrapper">
+<div class="footer-links-col">
+<ul>
+<li class="list-title"><a href="https://qdrant.tech/">Qdrant</a></li>
+<li><a href="https://qdrant.tech/">Ecosystem</a></li>
+<li><a href="https://qdrant.tech/blog/">Blog</a></li>
+<li><a href="https://discord.gg/tdtYvXjC4h" target="_blank">Community</a></li>
+</ul>
+</div>
+<div class="footer-links-col">
+<ul>
+<li class="list-title">Resources</li>
+<li><a href="https://qdrant.tech/solutions/">Demos</a></li>
+<li><a href="https://qdrant.tech/articles/">Articles</a></li>
+<li><a href="https://qdrant.tech/use-cases/">Use-Cases</a></li>
+</ul>
+</div>
+<div class="footer-links-col follow-us-col">
+<ul>
+<li class="list-title">Stay Connected</li>
+<li>
+<div id="mc_embed_signup">
+<form action="https://tech.us1.list-manage.com/subscribe/post?u=69617d79374ac6280dd2230b2&amp;id=acb2b876fc" class="email-subscribe-form validate" id="mc-embedded-subscribe-form" method="post" name="mc-embedded-subscribe-form" novalidate="" target="_blank">
+<div class="email-subscribe-form-fields-wrapper" id="mc_embed_signup_scroll">
+<div class="mc-field-group">
+<label for="mce-EMAIL" style="display:none;">Email Address</label>
+<input class="required email" id="mce-EMAIL" name="EMAIL" placeholder="Email Address" type="email" value=""/>
+</div>
+<div class="clear" id="mce-responses">
+<div class="response" id="mce-error-response" style="display:none"></div>
+<div class="response" id="mce-success-response" style="display:none"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: -5000px;"><input name="b_75419c71fe0a935e53dfa4a3f_91d0dccd39" tabindex="-1" type="text" value=""/></div>
+<div class="clear">
+<input class="button email-subscribe-button" id="mc-embedded-subscribe" name="subscribe" type="submit" value=""/>
+</div>
+</div>
+</form>
+</div>
+</li>
+</ul>
+<div class="footer-social-icons">
+<a class="linkedin" href="https://www.linkedin.com/company/qdrant/" target="_blank">
+<i class="fa-brands fa-linkedin-in"></i>
+</a>
+<a class="twitter" href="https://twitter.com/qdrant_engine" target="_blank">
+<i class="fa-brands fa-twitter"></i>
+</a>
+<a class="discord" href="https://discord.gg/tdtYvXjC4h" target="_blank">
+<i class="fa-brands fa-discord"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<div class="cookie-banner-wrapper">
+<div class="container">
+<p class="gdpr-notice">To analyze traffic and optimize your experience, we serve cookies on this site. By clicking or navigating, you agree to allow our usage of cookies. Read our <a href="https://qdrant.tech/legal/privacy-policy/">Privacy Policy</a>.</p>
+<img class="close-button" src="_static/images/qdrant-x.svg"/>
+</div>
+</div>
+<!-- End Footer -->
+<!-- Begin Mobile Menu -->
+<div class="mobile-main-menu">
+<div class="container-fluid">
+<div class="container">
+<div class="mobile-main-menu-header-container">
+<a aria-label="Logo" class="header-logo" href="/"></a>
+<a class="main-menu-close-button" data-behavior="close-mobile-menu" href="#"></a>
+</div>
+</div>
+</div>
+<div class="mobile-main-menu-links-container">
+<div class="main-menu">
+<ul>
+<li>
+<a href="/">Get Started</a>
+</li>
+<li>
+<a href="https://qdrant.tech/blog/">Blog</a>
+</li>
+<li class="active">
+            Community
+          </li>
+<li>
+<ul class="resources-mobile-menu-items">
+<li>
+<a class="nav-dropdown-item" href="https://www.linkedin.com/company/qdrant/">
+<span class="dropdown-title">
+<i class="fa-brands fa-linkedin"></i>
+                    Linkedin
+                  </span>
+</a>
+</li>
+<li>
+<a class="nav-dropdown-item" href="https://twitter.com/qdrant_engine" target="_blank">
+<span class="dropdown-title">
+<i class="fa-brands fa-twitter"></i>
+                    Twitter
+                  </span>
+</a>
+</li>
+<li>
+<a class="nav-dropdown-item" href="https://discord.gg/tdtYvXjC4h">
+<span class="dropdown-title">
+<i class="fa-brands fa-discord"></i>
+                    Discord
+                  </span>
+</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="https://github.com/qdrant/qdrant_client">Github</a>
+</li>
+<li>
+<a href="https://qdrant.tech/">Qdrant</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- End Mobile Menu -->
+<script src="_static/js/vendor/anchor.min.js" type="text/javascript"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+      mobileMenu.bind();
+      mobileTOC.bind();
+      pytorchAnchors.bind();
+      sideMenus.bind();
+      scrollToAnchor.bind();
+      highlightNavigation.bind();
+      mainMenuDropdown.bind();
+      filterTags.bind();
+
+      // Add class to links that have code blocks, since we cannot create links in code blocks
+      $("article.pytorch-article a span.pre").each(function(e) {
+        $(this).closest("a").addClass("has-code");
+      });
+    })                                                                                         
+  </script>
+</body>
+</html>

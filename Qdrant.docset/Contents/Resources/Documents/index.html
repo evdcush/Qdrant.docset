@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+<head>
+<meta charset="utf-8"/>
+<meta content="Docutils 0.18.1: http://docutils.sourceforge.net/" name="generator">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Qdrant Python Client Documentation — Qdrant Client  documentation</title>
+<link href="_static/images/favicon.ico" rel="shortcut icon"/>
+<link href="_static/css/theme.css" rel="stylesheet" type="text/css"/>
+<link href="_static/css/font_awesome_all.min.css" rel="stylesheet" type="text/css"/>
+<!-- <link rel="stylesheet" href="_static/pygments.css" type="text/css" /> -->
+<link href="_static/pygments.css" rel="stylesheet" type="text/css"/>
+<link href="_static/css/theme.css" rel="stylesheet" type="text/css"/>
+<link href="genindex.html" rel="index" title="Index"/>
+<link href="search.html" rel="search" title="Search"/>
+<link href="quickstart.html" rel="next" title="Quickstart"/>
+<script src="_static/js/modernizr.min.js"></script>
+<!-- Preload the theme fonts -->
+<link as="font" crossorigin="anonymous" href="_static/fonts/FreightSans/freight-sans-book.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/FreightSans/freight-sans-medium.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/IBMPlexMono/IBMPlexMono-Medium.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/FreightSans/freight-sans-bold.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/FreightSans/freight-sans-medium-italic.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="_static/fonts/IBMPlexMono/IBMPlexMono-SemiBold.woff2" rel="preload" type="font/woff2"/>
+<!-- Preload the katex fonts -->
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Math-Italic.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Main-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Main-Bold.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size1-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size4-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size2-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size3-Regular.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Caligraphic-Regular.woff2" rel="preload" type="font/woff2"/>
+<script crossorigin="anonymous" defer="" integrity="sha384-xBXmu0dk1bEoiwd71wOonQLyH+VpgR1XcDH3rtxrLww5ajNTuMvBdL5SOiFZnNdp" src="https://use.fontawesome.com/releases/v6.1.1/js/all.js"></script>
+</meta></head>
+<div class="container-fluid header-holder tutorials-header" id="header-holder">
+<div class="container">
+<div class="header-container">
+<a aria-label="Logo" class="header-logo" href="/">
+<img class="call-to-action-img" src="_static/images/logo.svg"/>
+</a>
+<div class="main-menu">
+<ul>
+<li>
+<a href="/">Get Started</a>
+</li>
+<li>
+<a href="https://qdrant.tech/blog/" target="_blank">Blog</a>
+</li>
+<li class="mr-4">
+<div class="resources-dropdown" data-toggle="resources-dropdown" id="resourcesDropdownButton">
+<a class="resource-option with-down-arrow">
+                Community
+              </a>
+<div class="resources-dropdown-menu">
+<a class="nav-dropdown-item" href="https://www.linkedin.com/company/qdrant/">
+<span class="dropdown-title">
+<i class="fa-brands fa-linkedin"></i>
+                    Linkedin
+                  </span>
+</a>
+<a class="nav-dropdown-item" href="https://twitter.com/qdrant_engine" target="_blank">
+<span class="dropdown-title">
+<i class="fa-brands fa-twitter"></i>
+                    Twitter
+                  </span>
+</a>
+<a class="nav-dropdown-item" href="https://discord.gg/tdtYvXjC4h">
+<span class="dropdown-title">
+<i class="fa-brands fa-discord"></i>
+                    Discord
+                  </span>
+</a>
+</div>
+</div>
+</li>
+<li>
+<a href="https://qdrant.tech/" target="_blank">Qdrant</a>
+</li>
+<li>
+<a href="https://github.com/qdrant/qdrant_client" target="_blank">
+<i class="fa-brands fa-github"></i>
+              GitHub
+            </a>
+</li>
+</ul>
+</div>
+<a class="main-menu-open-button" data-behavior="open-mobile-menu" href="#"></a>
+</div>
+</div>
+</div>
+<body class="pytorch-body">
+<div class="table-of-contents-link-wrapper">
+<span>Table of Contents</span>
+<a class="toggle-table-of-contents" data-behavior="toggle-table-of-contents" href="#"></a>
+</div>
+<nav class="pytorch-left-menu" data-toggle="wy-nav-shift" id="pytorch-left-menu">
+<div class="pytorch-side-scroll">
+<div aria-label="main navigation" class="pytorch-menu pytorch-menu-vertical" data-spy="affix" role="navigation">
+<div class="pytorch-left-menu-search">
+<div role="search">
+<form action="search.html" class="wy-form" id="rtd-search-form" method="get">
+<input name="q" placeholder="Search Docs" type="text"/>
+<input name="check_keywords" type="hidden" value="yes"/>
+<input name="area" type="hidden" value="default"/>
+</form>
+</div>
+</div>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.http.models.models.html">Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.http.exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.qdrant_client.html">QdrantClient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.async_qdrant_client.html">AsyncQdrantClient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.qdrant_fastembed.html">FastEmbed Mixin</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Complete Docs</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.html">Complete Client API Docs</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="pytorch-container">
+<div class="pytorch-page-level-bar" id="pytorch-page-level-bar">
+<div class="pytorch-breadcrumbs-wrapper">
+<div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="pytorch-breadcrumbs">
+<li>
+<a href="#">
+            Docs
+        </a> &gt;
+      </li>
+<li>Qdrant Python Client Documentation</li>
+<li class="pytorch-breadcrumbs-aside">
+<a href="_sources/index.rst.txt" rel="nofollow"><img src="_static/images/view-page-source-icon.svg"/></a>
+</li>
+</ul>
+</div>
+</div>
+<div class="pytorch-shortcuts-wrapper" id="pytorch-shortcuts-wrapper">
+          Shortcuts
+        </div>
+</div>
+<section class="pytorch-content-wrap" data-toggle="wy-nav-shift" id="pytorch-content-wrap">
+<div class="pytorch-content-left">
+<div class="rst-content">
+<div class="main-content" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<article class="pytorch-article" id="pytorch-article" itemprop="articleBody">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Qdrant Python Client Documentation"></a><section id="qdrant-python-client-documentation">
+<h1>Qdrant Python Client Documentation<a class="headerlink" href="#qdrant-python-client-documentation" title="Permalink to this heading">¶</a></h1>
+<p>Client library for the <a class="reference external" href="https://github.com/qdrant/qdrant">Qdrant</a> vector search engine.</p>
+<p>Library contains type definitions for all Qdrant API and allows to make both Sync and Async requests.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Pydantic</span></code> is used for describing request models and <code class="docutils literal notranslate"><span class="pre">httpx</span></code> for handling http queries.</p>
+<p>Client allows calls for all <a class="reference external" href="https://api.qdrant.tech/">Qdrant API methods</a> directly. It also provides some additional helper methods for frequently required operations, e.g. initial collection uploading.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Installation"></a><section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Permalink to this heading">¶</a></h1>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>qdrant-client
+</pre></div>
+</div>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Examples"></a><section id="examples">
+<h1>Examples<a class="headerlink" href="#examples" title="Permalink to this heading">¶</a></h1>
+<p>Instance a client</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">QdrantClient</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">QdrantClient</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s2">"localhost"</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">6333</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Create a new collection</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">VectorParams</span><span class="p">,</span> <span class="n">Distance</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">client</span><span class="o">.</span><span class="n">collection_exists</span><span class="p">(</span><span class="s2">"my_collection"</span><span class="p">):</span>
+   <span class="n">client</span><span class="o">.</span><span class="n">create_collection</span><span class="p">(</span>
+      <span class="n">collection_name</span><span class="o">=</span><span class="s2">"my_collection"</span><span class="p">,</span>
+      <span class="n">vectors_config</span><span class="o">=</span><span class="n">VectorParams</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="n">Distance</span><span class="o">.</span><span class="n">COSINE</span><span class="p">),</span>
+   <span class="p">)</span>
+</pre></div>
+</div>
+<p>Insert vectors into a collection</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointStruct</span>
+
+<span class="n">vectors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">client</span><span class="o">.</span><span class="n">upsert</span><span class="p">(</span>
+   <span class="n">collection_name</span><span class="o">=</span><span class="s2">"my_collection"</span><span class="p">,</span>
+   <span class="n">points</span><span class="o">=</span><span class="p">[</span>
+      <span class="n">PointStruct</span><span class="p">(</span>
+            <span class="nb">id</span><span class="o">=</span><span class="n">idx</span><span class="p">,</span>
+            <span class="n">vector</span><span class="o">=</span><span class="n">vector</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+            <span class="n">payload</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"red"</span><span class="p">,</span> <span class="s2">"rand_number"</span><span class="p">:</span> <span class="n">idx</span> <span class="o">%</span> <span class="mi">10</span><span class="p">}</span>
+      <span class="p">)</span>
+      <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">vector</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">vectors</span><span class="p">)</span>
+   <span class="p">]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Search for similar vectors</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">query_vector</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">hits</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+   <span class="n">collection_name</span><span class="o">=</span><span class="s2">"my_collection"</span><span class="p">,</span>
+   <span class="n">query_vector</span><span class="o">=</span><span class="n">query_vector</span><span class="p">,</span>
+   <span class="n">limit</span><span class="o">=</span><span class="mi">5</span>  <span class="c1"># Return 5 closest points</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Search for similar vectors with filtering condition</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Filter</span><span class="p">,</span> <span class="n">FieldCondition</span><span class="p">,</span> <span class="n">Range</span>
+
+<span class="n">hits</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+   <span class="n">collection_name</span><span class="o">=</span><span class="s2">"my_collection"</span><span class="p">,</span>
+   <span class="n">query_vector</span><span class="o">=</span><span class="n">query_vector</span><span class="p">,</span>
+   <span class="n">query_filter</span><span class="o">=</span><span class="n">Filter</span><span class="p">(</span>
+      <span class="n">must</span><span class="o">=</span><span class="p">[</span>  <span class="c1"># These conditions are required for search results</span>
+            <span class="n">FieldCondition</span><span class="p">(</span>
+               <span class="n">key</span><span class="o">=</span><span class="s1">'rand_number'</span><span class="p">,</span>  <span class="c1"># Condition based on values of `rand_number` field.</span>
+               <span class="nb">range</span><span class="o">=</span><span class="n">Range</span><span class="p">(</span>
+                  <span class="n">gte</span><span class="o">=</span><span class="mi">3</span>  <span class="c1"># Select only those results where `rand_number` &gt;= 3</span>
+               <span class="p">)</span>
+            <span class="p">)</span>
+      <span class="p">]</span>
+   <span class="p">),</span>
+   <span class="n">limit</span><span class="o">=</span><span class="mi">5</span>  <span class="c1"># Return 5 closest points</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Async Client"></a><section id="async-client">
+<h1>Async Client<a class="headerlink" href="#async-client" title="Permalink to this heading">¶</a></h1>
+<p>Starting from version 1.6.1, all python client methods are available in async version.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncQdrantClient</span><span class="p">,</span> <span class="n">models</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+   <span class="c1"># Your async code using QdrantClient might be put here</span>
+   <span class="n">client</span> <span class="o">=</span> <span class="n">AsyncQdrantClient</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">"http://localhost:6333"</span><span class="p">)</span>
+
+   <span class="k">if</span> <span class="ow">not</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">collection_exists</span><span class="p">(</span><span class="s2">"my_collection"</span><span class="p">):</span>
+      <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">create_collection</span><span class="p">(</span>
+         <span class="n">collection_name</span><span class="o">=</span><span class="s2">"my_collection"</span><span class="p">,</span>
+         <span class="n">vectors_config</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">VectorParams</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">Distance</span><span class="o">.</span><span class="n">COSINE</span><span class="p">),</span>
+      <span class="p">)</span>
+
+   <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">upsert</span><span class="p">(</span>
+      <span class="n">collection_name</span><span class="o">=</span><span class="s2">"my_collection"</span><span class="p">,</span>
+      <span class="n">points</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">models</span><span class="o">.</span><span class="n">PointStruct</span><span class="p">(</span>
+               <span class="nb">id</span><span class="o">=</span><span class="n">i</span><span class="p">,</span>
+               <span class="n">vector</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+      <span class="p">],</span>
+   <span class="p">)</span>
+
+   <span class="n">res</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+      <span class="n">collection_name</span><span class="o">=</span><span class="s2">"my_collection"</span><span class="p">,</span>
+      <span class="n">query_vector</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>  <span class="c1"># type: ignore</span>
+      <span class="n">limit</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+   <span class="p">)</span>
+
+   <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>Both, gRPC and REST API are supported in async mode.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Highlighted Classes"></a><section id="highlighted-classes">
+<h1>Highlighted Classes<a class="headerlink" href="#highlighted-classes" title="Permalink to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.PointStruct" title="qdrant_client.http.models.models.PointStruct"><code class="xref py py-class docutils literal notranslate"><span class="pre">qdrant_client.http.models.models.PointStruct</span></code></a></p></li>
+<li><p><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.Filter" title="qdrant_client.http.models.models.Filter"><code class="xref py py-class docutils literal notranslate"><span class="pre">qdrant_client.http.models.models.Filter</span></code></a></p></li>
+<li><p><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.VectorParams" title="qdrant_client.http.models.models.VectorParams"><code class="xref py py-class docutils literal notranslate"><span class="pre">qdrant_client.http.models.models.VectorParams</span></code></a></p></li>
+<li><p><a class="reference internal" href="qdrant_client.http.models.models.html#qdrant_client.http.models.models.BinaryQuantization" title="qdrant_client.http.models.models.BinaryQuantization"><code class="xref py py-class docutils literal notranslate"><span class="pre">qdrant_client.http.models.models.BinaryQuantization</span></code></a></p></li>
+</ul>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Indices and tables"></a><section id="indices-and-tables">
+<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Permalink to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#Installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#Embedding,-Inserting-and-Querying">Embedding, Inserting and Querying</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id1">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#Initialize-the-Client">Initialize the Client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#id2">Embedding, Inserting and Querying</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#Qdrant-without-fastembed">Qdrant without <code class="docutils literal notranslate"><span class="pre">fastembed</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#Points">Points</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.http.models.models.html">Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.http.exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.qdrant_client.html">QdrantClient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.async_qdrant_client.html">AsyncQdrantClient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.qdrant_fastembed.html">FastEmbed Mixin</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Complete Docs</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="qdrant_client.html">Complete Client API Docs</a></li>
+</ul>
+</div>
+</section>
+</article>
+</div>
+<footer class="pb-3">
+<div aria-label="footer navigation" class="rst-footer-buttons" role="navigation">
+<a accesskey="n" class="btn btn-neutral float-right" href="quickstart.html" rel="next" title="Quickstart">Next <img class="next-page" src="_static/images/chevron-right-orange.svg"/></a>
+</div>
+<hr/>
+<div role="contentinfo">
+<p>
+        © Copyright 2026, Qdrant Client Authors.
+
+    </p>
+</div>
+<div>
+        Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+      </div>
+</footer>
+</div>
+</div>
+<div class="pytorch-content-right" id="pytorch-content-right">
+<div class="pytorch-right-menu" id="pytorch-right-menu">
+<div class="pytorch-side-scroll" id="pytorch-side-scroll-right">
+<ul>
+<li><a class="reference internal" href="#">Qdrant Python Client Documentation</a></li>
+<li><a class="reference internal" href="#installation">Installation</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+<li><a class="reference internal" href="#async-client">Async Client</a></li>
+<li><a class="reference internal" href="#highlighted-classes">Highlighted Classes</a></li>
+<li><a class="reference internal" href="#indices-and-tables">Indices and tables</a><ul>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script data-url_root="./" id="documentation_options" src="_static/documentation_options.js" type="text/javascript"></script>
+<script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+<script src="_static/jquery.js"></script>
+<script src="_static/underscore.js"></script>
+<script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+<script src="_static/doctools.js"></script>
+<script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+<script src="_static/js/vendor/popper.min.js" type="text/javascript"></script>
+<script src="_static/js/vendor/bootstrap.min.js" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/list.js/1.5.0/list.min.js"></script>
+<script src="_static/js/theme.js" type="text/javascript"></script>
+<script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+<!-- Begin Footer -->
+<div class="container-fluid docs-tutorials-resources" id="docs-tutorials-resources">
+<div class="container">
+<div class="row">
+<div class="col-md-4 text-center">
+<h2>Qdrant</h2>
+<p>Learn more about Qdrant vector search project and ecosystem</p>
+<a class="with-right-arrow" href="https://qdrant.tech/">Discover Qdrant</a>
+</div>
+<div class="col-md-4 text-center">
+<h2>Similarity Learning</h2>
+<p>Explore practical problem solving with Similarity Learning</p>
+<a class="with-right-arrow" href="https://qdrant.tech/articles/">Learn Similarity Learning</a>
+</div>
+<div class="col-md-4 text-center">
+<h2>Community</h2>
+<p>Find people dealing with similar problems and get answers to your questions</p>
+<a class="with-right-arrow" href="https://discord.gg/tdtYvXjC4h">Join Community</a>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container footer-container">
+<div class="footer-logo-wrapper">
+<a class="footer-logo" href="/">
+<img class="call-to-action-img" src="_static/images/logo.svg">
+</img></a>
+</div>
+<div class="footer-links-wrapper">
+<div class="footer-links-col">
+<ul>
+<li class="list-title"><a href="https://qdrant.tech/">Qdrant</a></li>
+<li><a href="https://qdrant.tech/">Ecosystem</a></li>
+<li><a href="https://qdrant.tech/blog/">Blog</a></li>
+<li><a href="https://discord.gg/tdtYvXjC4h" target="_blank">Community</a></li>
+</ul>
+</div>
+<div class="footer-links-col">
+<ul>
+<li class="list-title">Resources</li>
+<li><a href="https://qdrant.tech/solutions/">Demos</a></li>
+<li><a href="https://qdrant.tech/articles/">Articles</a></li>
+<li><a href="https://qdrant.tech/use-cases/">Use-Cases</a></li>
+</ul>
+</div>
+<div class="footer-links-col follow-us-col">
+<ul>
+<li class="list-title">Stay Connected</li>
+<li>
+<div id="mc_embed_signup">
+<form action="https://tech.us1.list-manage.com/subscribe/post?u=69617d79374ac6280dd2230b2&amp;id=acb2b876fc" class="email-subscribe-form validate" id="mc-embedded-subscribe-form" method="post" name="mc-embedded-subscribe-form" novalidate="" target="_blank">
+<div class="email-subscribe-form-fields-wrapper" id="mc_embed_signup_scroll">
+<div class="mc-field-group">
+<label for="mce-EMAIL" style="display:none;">Email Address</label>
+<input class="required email" id="mce-EMAIL" name="EMAIL" placeholder="Email Address" type="email" value=""/>
+</div>
+<div class="clear" id="mce-responses">
+<div class="response" id="mce-error-response" style="display:none"></div>
+<div class="response" id="mce-success-response" style="display:none"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: -5000px;"><input name="b_75419c71fe0a935e53dfa4a3f_91d0dccd39" tabindex="-1" type="text" value=""/></div>
+<div class="clear">
+<input class="button email-subscribe-button" id="mc-embedded-subscribe" name="subscribe" type="submit" value=""/>
+</div>
+</div>
+</form>
+</div>
+</li>
+</ul>
+<div class="footer-social-icons">
+<a class="linkedin" href="https://www.linkedin.com/company/qdrant/" target="_blank">
+<i class="fa-brands fa-linkedin-in"></i>
+</a>
+<a class="twitter" href="https://twitter.com/qdrant_engine" target="_blank">
+<i class="fa-brands fa-twitter"></i>
+</a>
+<a class="discord" href="https://discord.gg/tdtYvXjC4h" target="_blank">
+<i class="fa-brands fa-discord"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<div class="cookie-banner-wrapper">
+<div class="container">
+<p class="gdpr-notice">To analyze traffic and optimize your experience, we serve cookies on this site. By clicking or navigating, you agree to allow our usage of cookies. Read our <a href="https://qdrant.tech/legal/privacy-policy/">Privacy Policy</a>.</p>
+<img class="close-button" src="_static/images/qdrant-x.svg"/>
+</div>
+</div>
+<!-- End Footer -->
+<!-- Begin Mobile Menu -->
+<div class="mobile-main-menu">
+<div class="container-fluid">
+<div class="container">
+<div class="mobile-main-menu-header-container">
+<a aria-label="Logo" class="header-logo" href="/"></a>
+<a class="main-menu-close-button" data-behavior="close-mobile-menu" href="#"></a>
+</div>
+</div>
+</div>
+<div class="mobile-main-menu-links-container">
+<div class="main-menu">
+<ul>
+<li>
+<a href="/">Get Started</a>
+</li>
+<li>
+<a href="https://qdrant.tech/blog/">Blog</a>
+</li>
+<li class="active">
+            Community
+          </li>
+<li>
+<ul class="resources-mobile-menu-items">
+<li>
+<a class="nav-dropdown-item" href="https://www.linkedin.com/company/qdrant/">
+<span class="dropdown-title">
+<i class="fa-brands fa-linkedin"></i>
+                    Linkedin
+                  </span>
+</a>
+</li>
+<li>
+<a class="nav-dropdown-item" href="https://twitter.com/qdrant_engine" target="_blank">
+<span class="dropdown-title">
+<i class="fa-brands fa-twitter"></i>
+                    Twitter
+                  </span>
+</a>
+</li>
+<li>
+<a class="nav-dropdown-item" href="https://discord.gg/tdtYvXjC4h">
+<span class="dropdown-title">
+<i class="fa-brands fa-discord"></i>
+                    Discord
+                  </span>
+</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="https://github.com/qdrant/qdrant_client">Github</a>
+</li>
+<li>
+<a href="https://qdrant.tech/">Qdrant</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- End Mobile Menu -->
+<script src="_static/js/vendor/anchor.min.js" type="text/javascript"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+      mobileMenu.bind();
+      mobileTOC.bind();
+      pytorchAnchors.bind();
+      sideMenus.bind();
+      scrollToAnchor.bind();
+      highlightNavigation.bind();
+      mainMenuDropdown.bind();
+      filterTags.bind();
+
+      // Add class to links that have code blocks, since we cannot create links in code blocks
+      $("article.pytorch-article a span.pre").each(function(e) {
+        $(this).closest("a").addClass("has-code");
+      });
+    })                                                                                         
+  </script>
+</body>
+</html>

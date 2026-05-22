@@ -1,0 +1,864 @@
+
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>qdrant_client.local.payload_filters &mdash; Qdrant Client  documentation</title>
+  
+
+  
+  <link rel="shortcut icon" href="../../../_static/images/favicon.ico"/>
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  <link rel="stylesheet" href="../../../_static/css/theme.css" type="text/css" />
+   <link rel="stylesheet" href="../../../_static/css/font_awesome_all.min.css" type="text/css" />
+  <!-- <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" /> -->
+  <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../../_static/css/theme.css" type="text/css" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+
+  
+
+  
+  <script src="../../../_static/js/modernizr.min.js"></script>
+
+  <!-- Preload the theme fonts -->
+
+<link rel="preload" href="../../../_static/fonts/FreightSans/freight-sans-book.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="../../../_static/fonts/FreightSans/freight-sans-medium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="../../../_static/fonts/IBMPlexMono/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="../../../_static/fonts/FreightSans/freight-sans-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="../../../_static/fonts/FreightSans/freight-sans-medium-italic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="../../../_static/fonts/IBMPlexMono/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+<!-- Preload the katex fonts -->
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Math-Italic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Main-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size1-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size4-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size2-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size3-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Caligraphic-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <script defer src="https://use.fontawesome.com/releases/v6.1.1/js/all.js" integrity="sha384-xBXmu0dk1bEoiwd71wOonQLyH+VpgR1XcDH3rtxrLww5ajNTuMvBdL5SOiFZnNdp" crossorigin="anonymous"></script>
+</head>
+
+<div class="container-fluid header-holder tutorials-header" id="header-holder">
+  <div class="container">
+    <div class="header-container">
+      <a class="header-logo" href="/" aria-label="Logo">
+        <img class="call-to-action-img" src="_static/images/logo.svg"/>
+      </a>
+
+      <div class="main-menu">
+        <ul>
+          <li>
+            <a href="/">Get Started</a>
+          </li>
+
+          <li>
+            <a href="https://qdrant.tech/blog/" target="_blank">Blog</a>
+          </li>
+
+          <li class="mr-4">
+            <div id="resourcesDropdownButton" data-toggle="resources-dropdown" class="resources-dropdown">
+              <a class="resource-option with-down-arrow">
+                Community
+              </a>
+              <div class="resources-dropdown-menu">
+                <a class="nav-dropdown-item" href="https://www.linkedin.com/company/qdrant/">
+                  <span class="dropdown-title">
+                    <i class="fa-brands fa-linkedin"></i>
+                    Linkedin
+                  </span>
+                </a>
+                <a class="nav-dropdown-item" href="https://twitter.com/qdrant_engine" target="_blank">
+                  <span class="dropdown-title">
+                    <i class="fa-brands fa-twitter"></i>
+                    Twitter
+                  </span>
+                </a>
+                <a class="nav-dropdown-item" href="https://discord.gg/tdtYvXjC4h">
+                  <span class="dropdown-title">
+                    <i class="fa-brands fa-discord"></i>
+                    Discord
+                  </span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <a href="https://qdrant.tech/" target="_blank">Qdrant</a>
+          </li>
+
+          <li>
+            <a href="https://github.com/qdrant/qdrant_client" target="_blank">
+              <i class="fa-brands fa-github"></i>
+              GitHub
+            </a>
+          </li>
+
+        </ul>
+      </div>
+
+      <a class="main-menu-open-button" href="#" data-behavior="open-mobile-menu"></a>
+    </div>
+  </div>
+</div>
+
+<body class="pytorch-body">
+
+   
+
+    
+
+    <div class="table-of-contents-link-wrapper">
+      <span>Table of Contents</span>
+      <a href="#" class="toggle-table-of-contents" data-behavior="toggle-table-of-contents"></a>
+    </div>
+
+    <nav data-toggle="wy-nav-shift" class="pytorch-left-menu" id="pytorch-left-menu">
+      <div class="pytorch-side-scroll">
+        <div class="pytorch-menu pytorch-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          <div class="pytorch-left-menu-search">
+            
+
+            
+              
+              
+            
+
+            
+
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search Docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+            
+          </div>
+
+          
+            
+            
+              
+            
+            
+              <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../qdrant_client.http.models.models.html">Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qdrant_client.http.exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qdrant_client.qdrant_client.html">QdrantClient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qdrant_client.async_qdrant_client.html">AsyncQdrantClient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qdrant_client.qdrant_fastembed.html">FastEmbed Mixin</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Complete Docs</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../qdrant_client.html">Complete Client API Docs</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <div class="pytorch-container">
+      <div class="pytorch-page-level-bar" id="pytorch-page-level-bar">
+        <div class="pytorch-breadcrumbs-wrapper">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="pytorch-breadcrumbs">
+    
+      <li>
+        <a href="../../../index.html">
+            Docs
+        </a> &gt;
+      </li>
+
+        
+          <li><a href="../../index.html">Module code</a> &gt;</li>
+        
+      <li>qdrant_client.local.payload_filters</li>
+    
+    
+      <li class="pytorch-breadcrumbs-aside">
+        
+      </li>
+    
+  </ul>
+
+  
+</div>
+        </div>
+
+        <div class="pytorch-shortcuts-wrapper" id="pytorch-shortcuts-wrapper">
+          Shortcuts
+        </div>
+      </div>
+
+      <section data-toggle="wy-nav-shift" id="pytorch-content-wrap" class="pytorch-content-wrap">
+        <div class="pytorch-content-left">
+          
+          <div class="rst-content">
+          
+            <div role="main" class="main-content" itemscope="itemscope" itemtype="http://schema.org/Article">
+             <article itemprop="articleBody" id="pytorch-article" class="pytorch-article">
+              
+  <h1>Source code for qdrant_client.local.payload_filters</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span><span class="p">,</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">uuid</span><span class="w"> </span><span class="kn">import</span> <span class="n">UUID</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.http</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.local</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime_utils</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.local.geo</span><span class="w"> </span><span class="kn">import</span> <span class="n">boolean_point_in_polygon</span><span class="p">,</span> <span class="n">geo_distance</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.local.payload_value_extractor</span><span class="w"> </span><span class="kn">import</span> <span class="n">value_by_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.conversions</span><span class="w"> </span><span class="kn">import</span> <span class="n">common_types</span> <span class="k">as</span> <span class="n">types</span>
+
+
+<div class="viewcode-block" id="get_value_counts"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.get_value_counts">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_value_counts</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="n">counts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">counts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">&quot;__len__&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="n">counts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">counts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">counts</span></div>
+
+
+<div class="viewcode-block" id="check_values_count"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_values_count">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_values_count</span><span class="p">(</span><span class="n">condition</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">ValuesCount</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">get_value_counts</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">lt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">count</span> <span class="o">&gt;=</span> <span class="n">condition</span><span class="o">.</span><span class="n">lt</span> <span class="k">for</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">lte</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">count</span> <span class="o">&gt;</span> <span class="n">condition</span><span class="o">.</span><span class="n">lte</span> <span class="k">for</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">gt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">count</span> <span class="o">&lt;=</span> <span class="n">condition</span><span class="o">.</span><span class="n">gt</span> <span class="k">for</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">gte</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">count</span> <span class="o">&lt;</span> <span class="n">condition</span><span class="o">.</span><span class="n">gte</span> <span class="k">for</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="check_geo_radius"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_geo_radius">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_geo_radius</span><span class="p">(</span><span class="n">condition</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">GeoRadius</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">&quot;lat&quot;</span> <span class="ow">in</span> <span class="n">values</span> <span class="ow">and</span> <span class="s2">&quot;lon&quot;</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+        <span class="n">lat</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="s2">&quot;lat&quot;</span><span class="p">]</span>
+        <span class="n">lon</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="s2">&quot;lon&quot;</span><span class="p">]</span>
+
+        <span class="n">distance</span> <span class="o">=</span> <span class="n">geo_distance</span><span class="p">(</span>
+            <span class="n">lon1</span><span class="o">=</span><span class="n">lon</span><span class="p">,</span>
+            <span class="n">lat1</span><span class="o">=</span><span class="n">lat</span><span class="p">,</span>
+            <span class="n">lon2</span><span class="o">=</span><span class="n">condition</span><span class="o">.</span><span class="n">center</span><span class="o">.</span><span class="n">lon</span><span class="p">,</span>
+            <span class="n">lat2</span><span class="o">=</span><span class="n">condition</span><span class="o">.</span><span class="n">center</span><span class="o">.</span><span class="n">lat</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">distance</span> <span class="o">&lt;</span> <span class="n">condition</span><span class="o">.</span><span class="n">radius</span>
+
+    <span class="k">return</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="check_geo_bounding_box"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_geo_bounding_box">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_geo_bounding_box</span><span class="p">(</span><span class="n">condition</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">GeoBoundingBox</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">&quot;lat&quot;</span> <span class="ow">in</span> <span class="n">values</span> <span class="ow">and</span> <span class="s2">&quot;lon&quot;</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+        <span class="n">lat</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="s2">&quot;lat&quot;</span><span class="p">]</span>
+        <span class="n">lon</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="s2">&quot;lon&quot;</span><span class="p">]</span>
+
+        <span class="c1"># handle anti-meridian crossing case</span>
+        <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">top_left</span><span class="o">.</span><span class="n">lon</span> <span class="o">&gt;</span> <span class="n">condition</span><span class="o">.</span><span class="n">bottom_right</span><span class="o">.</span><span class="n">lon</span><span class="p">:</span>
+            <span class="n">longitude_condition</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">condition</span><span class="o">.</span><span class="n">top_left</span><span class="o">.</span><span class="n">lon</span> <span class="o">&lt;=</span> <span class="n">lon</span> <span class="o">&lt;=</span> <span class="mi">180</span> <span class="ow">or</span> <span class="o">-</span><span class="mi">180</span> <span class="o">&lt;=</span> <span class="n">lon</span> <span class="o">&lt;=</span> <span class="n">condition</span><span class="o">.</span><span class="n">bottom_right</span><span class="o">.</span><span class="n">lon</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">longitude_condition</span> <span class="o">=</span> <span class="n">condition</span><span class="o">.</span><span class="n">top_left</span><span class="o">.</span><span class="n">lon</span> <span class="o">&lt;=</span> <span class="n">lon</span> <span class="o">&lt;=</span> <span class="n">condition</span><span class="o">.</span><span class="n">bottom_right</span><span class="o">.</span><span class="n">lon</span>
+
+        <span class="n">latitude_condition</span> <span class="o">=</span> <span class="n">condition</span><span class="o">.</span><span class="n">top_left</span><span class="o">.</span><span class="n">lat</span> <span class="o">&gt;=</span> <span class="n">lat</span> <span class="o">&gt;=</span> <span class="n">condition</span><span class="o">.</span><span class="n">bottom_right</span><span class="o">.</span><span class="n">lat</span>
+
+        <span class="k">return</span> <span class="n">longitude_condition</span> <span class="ow">and</span> <span class="n">latitude_condition</span>
+
+    <span class="k">return</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="check_geo_polygon"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_geo_polygon">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_geo_polygon</span><span class="p">(</span><span class="n">condition</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">GeoPolygon</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">&quot;lat&quot;</span> <span class="ow">in</span> <span class="n">values</span> <span class="ow">and</span> <span class="s2">&quot;lon&quot;</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+        <span class="n">lat</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="s2">&quot;lat&quot;</span><span class="p">]</span>
+        <span class="n">lon</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="s2">&quot;lon&quot;</span><span class="p">]</span>
+        <span class="n">exterior</span> <span class="o">=</span> <span class="p">[(</span><span class="n">point</span><span class="o">.</span><span class="n">lat</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">lon</span><span class="p">)</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">condition</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">points</span><span class="p">]</span>
+        <span class="n">interiors</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">interiors</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">interiors</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="p">[(</span><span class="n">point</span><span class="o">.</span><span class="n">lat</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">lon</span><span class="p">)</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">interior</span><span class="o">.</span><span class="n">points</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">interior</span> <span class="ow">in</span> <span class="n">condition</span><span class="o">.</span><span class="n">interiors</span>
+            <span class="p">]</span>
+        <span class="k">return</span> <span class="n">boolean_point_in_polygon</span><span class="p">(</span><span class="n">point</span><span class="o">=</span><span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">),</span> <span class="n">exterior</span><span class="o">=</span><span class="n">exterior</span><span class="p">,</span> <span class="n">interiors</span><span class="o">=</span><span class="n">interiors</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="check_range_interface"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_range_interface">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_range_interface</span><span class="p">(</span><span class="n">condition</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">RangeInterface</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">Range</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">check_range</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">DatetimeRange</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">check_datetime_range</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="check_range"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_range">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_range</span><span class="p">(</span><span class="n">condition</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">Range</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">lt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="n">condition</span><span class="o">.</span><span class="n">lt</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">lte</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="n">condition</span><span class="o">.</span><span class="n">lte</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">gt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="n">condition</span><span class="o">.</span><span class="n">gt</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">gte</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="n">condition</span><span class="o">.</span><span class="n">gte</span><span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="check_datetime_range"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_datetime_range">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_datetime_range</span><span class="p">(</span><span class="n">condition</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">DatetimeRange</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">make_condition_tz_aware</span><span class="p">(</span><span class="n">dt</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="n">date</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">date</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">datetime</span><span class="p">):</span>
+            <span class="n">dt</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">combine</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">datetime</span><span class="o">.</span><span class="n">min</span><span class="o">.</span><span class="n">time</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="n">dt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">dt</span><span class="o">.</span><span class="n">tzinfo</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dt</span>
+
+        <span class="c1"># Assume UTC if no timezone is provided</span>
+        <span class="k">return</span> <span class="n">dt</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tzinfo</span><span class="o">=</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="n">dt</span> <span class="o">=</span> <span class="n">datetime_utils</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">dt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="n">lt</span> <span class="o">=</span> <span class="n">make_condition_tz_aware</span><span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">lt</span><span class="p">)</span>
+    <span class="n">lte</span> <span class="o">=</span> <span class="n">make_condition_tz_aware</span><span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">lte</span><span class="p">)</span>
+    <span class="n">gt</span> <span class="o">=</span> <span class="n">make_condition_tz_aware</span><span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">gt</span><span class="p">)</span>
+    <span class="n">gte</span> <span class="o">=</span> <span class="n">make_condition_tz_aware</span><span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">gte</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">lt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">dt</span> <span class="o">&lt;</span> <span class="n">lt</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="p">(</span><span class="n">lte</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">dt</span> <span class="o">&lt;=</span> <span class="n">lte</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="p">(</span><span class="n">gt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">dt</span> <span class="o">&gt;</span> <span class="n">gt</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="p">(</span><span class="n">gte</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">dt</span> <span class="o">&gt;=</span> <span class="n">gte</span><span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="check_match"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_match">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_match</span><span class="p">(</span><span class="n">condition</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">Match</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">MatchValue</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span> <span class="o">==</span> <span class="n">condition</span><span class="o">.</span><span class="n">value</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">MatchText</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">condition</span><span class="o">.</span><span class="n">text</span> <span class="ow">in</span> <span class="n">value</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">MatchTextAny</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">word</span> <span class="ow">in</span> <span class="n">value</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">condition</span><span class="o">.</span><span class="n">text_any</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">MatchAny</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">condition</span><span class="o">.</span><span class="n">any</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">MatchExcept</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">condition</span><span class="o">.</span><span class="n">except_</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown match condition: </span><span class="si">{</span><span class="n">condition</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="check_nested_filter"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_nested_filter">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_nested_filter</span><span class="p">(</span><span class="n">nested_filter</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">Filter</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">check_filter</span><span class="p">(</span><span class="n">nested_filter</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">point_id</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">has_vector</span><span class="o">=</span><span class="p">{})</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="check_condition"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_condition">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_condition</span><span class="p">(</span>
+    <span class="n">condition</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">Condition</span><span class="p">,</span>
+    <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">point_id</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">ExtendedPointId</span><span class="p">,</span>
+    <span class="n">has_vector</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">IsNullCondition</span><span class="p">):</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">value_by_key</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">condition</span><span class="o">.</span><span class="n">is_null</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">v</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">IsEmptyCondition</span><span class="p">):</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">value_by_key</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">condition</span><span class="o">.</span><span class="n">is_empty</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+            <span class="ow">or</span> <span class="nb">all</span><span class="p">((</span><span class="n">v</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">HasIdCondition</span><span class="p">):</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">id_</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">id_</span><span class="p">,</span> <span class="n">UUID</span><span class="p">)</span> <span class="k">else</span> <span class="n">id_</span> <span class="k">for</span> <span class="n">id_</span> <span class="ow">in</span> <span class="n">condition</span><span class="o">.</span><span class="n">has_id</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">point_id</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">HasVectorCondition</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">has_vector</span> <span class="ow">in</span> <span class="n">has_vector</span> <span class="ow">and</span> <span class="n">has_vector</span><span class="p">[</span><span class="n">condition</span><span class="o">.</span><span class="n">has_vector</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">FieldCondition</span><span class="p">):</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">value_by_key</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">condition</span><span class="o">.</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">match</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">check_match</span><span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">match</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">range</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">check_range_interface</span><span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">range</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">geo_bounding_box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">check_geo_bounding_box</span><span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">geo_bounding_box</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">geo_radius</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">check_geo_radius</span><span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">geo_radius</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">values_count</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">value_by_key</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">condition</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">check_values_count</span><span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">values_count</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">geo_polygon</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">check_geo_polygon</span><span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">geo_polygon</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">NestedCondition</span><span class="p">):</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">value_by_key</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">condition</span><span class="o">.</span><span class="n">nested</span><span class="o">.</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="n">check_nested_filter</span><span class="p">(</span><span class="n">condition</span><span class="o">.</span><span class="n">nested</span><span class="o">.</span><span class="n">filter</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">Filter</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">check_filter</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">point_id</span><span class="p">,</span> <span class="n">has_vector</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown condition: </span><span class="si">{</span><span class="n">condition</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="check_must"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_must">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_must</span><span class="p">(</span>
+    <span class="n">conditions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">Condition</span><span class="p">],</span>
+    <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">point_id</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">ExtendedPointId</span><span class="p">,</span>
+    <span class="n">has_vector</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">all</span><span class="p">(</span>
+        <span class="n">check_condition</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">point_id</span><span class="p">,</span> <span class="n">has_vector</span><span class="p">)</span> <span class="k">for</span> <span class="n">condition</span> <span class="ow">in</span> <span class="n">conditions</span>
+    <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="check_must_not"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_must_not">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_must_not</span><span class="p">(</span>
+    <span class="n">conditions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">Condition</span><span class="p">],</span>
+    <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">point_id</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">ExtendedPointId</span><span class="p">,</span>
+    <span class="n">has_vector</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">all</span><span class="p">(</span>
+        <span class="ow">not</span> <span class="n">check_condition</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">point_id</span><span class="p">,</span> <span class="n">has_vector</span><span class="p">)</span> <span class="k">for</span> <span class="n">condition</span> <span class="ow">in</span> <span class="n">conditions</span>
+    <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="check_should"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_should">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_should</span><span class="p">(</span>
+    <span class="n">conditions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">Condition</span><span class="p">],</span>
+    <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">point_id</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">ExtendedPointId</span><span class="p">,</span>
+    <span class="n">has_vector</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span>
+        <span class="n">check_condition</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">point_id</span><span class="p">,</span> <span class="n">has_vector</span><span class="p">)</span> <span class="k">for</span> <span class="n">condition</span> <span class="ow">in</span> <span class="n">conditions</span>
+    <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="check_min_should"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_min_should">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_min_should</span><span class="p">(</span>
+    <span class="n">conditions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">Condition</span><span class="p">],</span>
+    <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">point_id</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">ExtendedPointId</span><span class="p">,</span>
+    <span class="n">vectors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="nb">sum</span><span class="p">(</span><span class="n">check_condition</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">point_id</span><span class="p">,</span> <span class="n">vectors</span><span class="p">)</span> <span class="k">for</span> <span class="n">condition</span> <span class="ow">in</span> <span class="n">conditions</span><span class="p">)</span>
+        <span class="o">&gt;=</span> <span class="n">min_count</span>
+    <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="check_filter"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.check_filter">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">check_filter</span><span class="p">(</span>
+    <span class="n">payload_filter</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">Filter</span><span class="p">,</span>
+    <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">point_id</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">ExtendedPointId</span><span class="p">,</span>
+    <span class="n">has_vector</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ensure_condition_list</span><span class="p">(</span>
+        <span class="n">condition</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">Condition</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">Condition</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">Condition</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">condition</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">condition</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">payload_filter</span><span class="o">.</span><span class="n">must</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">check_must</span><span class="p">(</span>
+            <span class="n">ensure_condition_list</span><span class="p">(</span><span class="n">payload_filter</span><span class="o">.</span><span class="n">must</span><span class="p">),</span> <span class="n">payload</span><span class="p">,</span> <span class="n">point_id</span><span class="p">,</span> <span class="n">has_vector</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">payload_filter</span><span class="o">.</span><span class="n">must_not</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">check_must_not</span><span class="p">(</span>
+            <span class="n">ensure_condition_list</span><span class="p">(</span><span class="n">payload_filter</span><span class="o">.</span><span class="n">must_not</span><span class="p">),</span> <span class="n">payload</span><span class="p">,</span> <span class="n">point_id</span><span class="p">,</span> <span class="n">has_vector</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">payload_filter</span><span class="o">.</span><span class="n">should</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">check_should</span><span class="p">(</span>
+            <span class="n">ensure_condition_list</span><span class="p">(</span><span class="n">payload_filter</span><span class="o">.</span><span class="n">should</span><span class="p">),</span> <span class="n">payload</span><span class="p">,</span> <span class="n">point_id</span><span class="p">,</span> <span class="n">has_vector</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">payload_filter</span><span class="o">.</span><span class="n">min_should</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">check_min_should</span><span class="p">(</span>
+            <span class="n">payload_filter</span><span class="o">.</span><span class="n">min_should</span><span class="o">.</span><span class="n">conditions</span><span class="p">,</span>
+            <span class="n">payload</span><span class="p">,</span>
+            <span class="n">point_id</span><span class="p">,</span>
+            <span class="n">has_vector</span><span class="p">,</span>
+            <span class="n">payload_filter</span><span class="o">.</span><span class="n">min_should</span><span class="o">.</span><span class="n">min_count</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="calculate_payload_mask"><a class="viewcode-back" href="../../../qdrant_client.local.payload_filters.html#qdrant_client.local.payload_filters.calculate_payload_mask">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">calculate_payload_mask</span><span class="p">(</span>
+    <span class="n">payloads</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span>
+    <span class="n">payload_filter</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">Filter</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">ids_inv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">ExtendedPointId</span><span class="p">],</span>
+    <span class="n">deleted_per_vector</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">types</span><span class="o">.</span><span class="n">NumpyArray</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">payload_filter</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">payloads</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+
+    <span class="n">mask</span><span class="p">:</span> <span class="n">types</span><span class="o">.</span><span class="n">NumpyArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">payloads</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">payload</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">payloads</span><span class="p">):</span>
+        <span class="n">has_vector</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">vector_name</span><span class="p">,</span> <span class="n">deleted</span> <span class="ow">in</span> <span class="n">deleted_per_vector</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">deleted</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+                <span class="n">has_vector</span><span class="p">[</span><span class="n">vector_name</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">if</span> <span class="n">check_filter</span><span class="p">(</span><span class="n">payload_filter</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">ids_inv</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">has_vector</span><span class="p">):</span>
+            <span class="n">mask</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">mask</span></div>
+</pre></div>
+
+             </article>
+             
+            </div>
+            <footer class="pb-3">
+  
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2026, Qdrant Client Authors.
+
+    </p>
+  </div>
+    
+      <div>
+        Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+      </div>
+     
+
+</footer>
+
+          </div>
+        </div>
+
+        <div class="pytorch-content-right" id="pytorch-content-right">
+          <div class="pytorch-right-menu" id="pytorch-right-menu">
+            <div class="pytorch-side-scroll" id="pytorch-side-scroll-right">
+              
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  
+
+
+  
+
+     
+       <script type="text/javascript" id="documentation_options" data-url_root="../../../" src="../../../_static/documentation_options.js"></script>
+         <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js"></script>
+         <script src="../../../_static/jquery.js"></script>
+         <script src="../../../_static/underscore.js"></script>
+         <script src="../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+         <script src="../../../_static/doctools.js"></script>
+         <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+     
+
+  
+
+  <script type="text/javascript" src="../../../_static/js/vendor/popper.min.js"></script>
+  <script type="text/javascript" src="../../../_static/js/vendor/bootstrap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/list.js/1.5.0/list.min.js"></script>
+  <script type="text/javascript" src="../../../_static/js/theme.js"></script>
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+  <!-- Begin Footer -->
+
+  <div class="container-fluid docs-tutorials-resources" id="docs-tutorials-resources">
+    <div class="container">
+      <div class="row">
+        
+        <div class="col-md-4 text-center">
+          <h2>Qdrant</h2>
+          <p>Learn more about Qdrant vector search project and ecosystem</p>
+          <a class="with-right-arrow" href="https://qdrant.tech/">Discover Qdrant</a>
+        </div>
+
+        <div class="col-md-4 text-center">
+          <h2>Similarity Learning</h2>
+          <p>Explore practical problem solving with Similarity Learning</p>
+          <a class="with-right-arrow" href="https://qdrant.tech/articles/">Learn Similarity Learning</a>
+        </div>
+
+        <div class="col-md-4 text-center">
+          <h2>Community</h2>
+          <p>Find people dealing with similar problems and get answers to your questions</p>
+          <a class="with-right-arrow" href="https://discord.gg/tdtYvXjC4h">Join Community</a>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-logo-wrapper">
+        <a href="/" class="footer-logo">
+          <img class="call-to-action-img" src="_static/images/logo.svg"/>
+        </a>
+      </div>
+
+      <div class="footer-links-wrapper">
+        <div class="footer-links-col">
+          <ul>
+            <li class="list-title"><a href="https://qdrant.tech/">Qdrant</a></li>
+            <li><a href="https://qdrant.tech/">Ecosystem</a></li>
+            <li><a href="https://qdrant.tech/blog/">Blog</a></li>
+            <li><a href="https://discord.gg/tdtYvXjC4h" target="_blank">Community</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <ul>
+            <li class="list-title">Resources</li>
+            <li><a href="https://qdrant.tech/solutions/">Demos</a></li>
+            <li><a href="https://qdrant.tech/articles/">Articles</a></li>
+            <li><a href="https://qdrant.tech/use-cases/">Use-Cases</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col follow-us-col">
+          <ul>
+            <li class="list-title">Stay Connected</li>
+            <li>
+              <div id="mc_embed_signup">
+                <form
+                  action="https://tech.us1.list-manage.com/subscribe/post?u=69617d79374ac6280dd2230b2&amp;id=acb2b876fc"
+                  method="post"
+                  id="mc-embedded-subscribe-form"
+                  name="mc-embedded-subscribe-form"
+                  class="email-subscribe-form validate"
+                  target="_blank"
+                  novalidate>
+                  <div id="mc_embed_signup_scroll" class="email-subscribe-form-fields-wrapper">
+                    <div class="mc-field-group">
+                      <label for="mce-EMAIL" style="display:none;">Email Address</label>
+                      <input type="email" value="" name="EMAIL" class="required email" id="mce-EMAIL" placeholder="Email Address">
+                    </div>
+
+                    <div id="mce-responses" class="clear">
+                      <div class="response" id="mce-error-response" style="display:none"></div>
+                      <div class="response" id="mce-success-response" style="display:none"></div>
+                    </div>
+
+                    <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_75419c71fe0a935e53dfa4a3f_91d0dccd39" tabindex="-1" value=""></div>
+
+                    <div class="clear">
+                      <input type="submit" value="" name="subscribe" id="mc-embedded-subscribe" class="button email-subscribe-button">
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+            </li>
+          </ul>
+
+          <div class="footer-social-icons">
+            <a href="https://www.linkedin.com/company/qdrant/" target="_blank" class="linkedin">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="https://twitter.com/qdrant_engine" target="_blank" class="twitter">
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+            <a href="https://discord.gg/tdtYvXjC4h" target="_blank" class="discord">
+              <i class="fa-brands fa-discord"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+
+  <div class="cookie-banner-wrapper">
+  <div class="container">
+    <p class="gdpr-notice">To analyze traffic and optimize your experience, we serve cookies on this site. By clicking or navigating, you agree to allow our usage of cookies. Read our <a href="https://qdrant.tech/legal/privacy-policy/">Privacy Policy</a>.</p>
+    <img class="close-button" src="../../../_static/images/qdrant-x.svg">
+  </div>
+</div>
+
+  <!-- End Footer -->
+
+  <!-- Begin Mobile Menu -->
+
+  <div class="mobile-main-menu">
+    <div class="container-fluid">
+      <div class="container">
+        <div class="mobile-main-menu-header-container">
+          <a class="header-logo" href="/" aria-label="Logo"></a>
+          <a class="main-menu-close-button" href="#" data-behavior="close-mobile-menu"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-main-menu-links-container">
+      <div class="main-menu">
+        <ul>
+          <li>
+            <a href="/">Get Started</a>
+          </li>
+
+          <li>
+            <a href="https://qdrant.tech/blog/">Blog</a>
+          </li>
+
+          <li class="resources-mobile-menu-title" class="active">
+            Community
+          </li>
+
+          <li>
+            <ul class="resources-mobile-menu-items">
+              <li>
+                <a class="nav-dropdown-item" href="https://www.linkedin.com/company/qdrant/">
+                  <span class="dropdown-title">
+                    <i class="fa-brands fa-linkedin"></i>
+                    Linkedin
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-dropdown-item" href="https://twitter.com/qdrant_engine" target="_blank">
+                  <span class="dropdown-title">
+                    <i class="fa-brands fa-twitter"></i>
+                    Twitter
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-dropdown-item" href="https://discord.gg/tdtYvXjC4h">
+                  <span class="dropdown-title">
+                    <i class="fa-brands fa-discord"></i>
+                    Discord
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <a href="https://github.com/qdrant/qdrant_client">Github</a>
+          </li>
+
+          <li>
+            <a href="https://qdrant.tech/">Qdrant</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- End Mobile Menu -->
+
+  <script type="text/javascript" src="../../../_static/js/vendor/anchor.min.js"></script>
+
+  <script type="text/javascript">
+    $(document).ready(function() {
+      mobileMenu.bind();
+      mobileTOC.bind();
+      pytorchAnchors.bind();
+      sideMenus.bind();
+      scrollToAnchor.bind();
+      highlightNavigation.bind();
+      mainMenuDropdown.bind();
+      filterTags.bind();
+
+      // Add class to links that have code blocks, since we cannot create links in code blocks
+      $("article.pytorch-article a span.pre").each(function(e) {
+        $(this).closest("a").addClass("has-code");
+      });
+    })                                                                                         
+  </script>
+
+  
+ </body>
+</html>

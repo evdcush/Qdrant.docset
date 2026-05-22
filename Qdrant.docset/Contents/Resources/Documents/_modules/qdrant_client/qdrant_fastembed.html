@@ -1,0 +1,1426 @@
+
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>qdrant_client.qdrant_fastembed &mdash; Qdrant Client  documentation</title>
+  
+
+  
+  <link rel="shortcut icon" href="../../_static/images/favicon.ico"/>
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+   <link rel="stylesheet" href="../../_static/css/font_awesome_all.min.css" type="text/css" />
+  <!-- <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" /> -->
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+
+  
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+  <!-- Preload the theme fonts -->
+
+<link rel="preload" href="../../_static/fonts/FreightSans/freight-sans-book.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="../../_static/fonts/FreightSans/freight-sans-medium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="../../_static/fonts/IBMPlexMono/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="../../_static/fonts/FreightSans/freight-sans-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="../../_static/fonts/FreightSans/freight-sans-medium-italic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="../../_static/fonts/IBMPlexMono/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+<!-- Preload the katex fonts -->
+
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Math-Italic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Main-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size1-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size4-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size2-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Size3-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/fonts/KaTeX_Caligraphic-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <script defer src="https://use.fontawesome.com/releases/v6.1.1/js/all.js" integrity="sha384-xBXmu0dk1bEoiwd71wOonQLyH+VpgR1XcDH3rtxrLww5ajNTuMvBdL5SOiFZnNdp" crossorigin="anonymous"></script>
+</head>
+
+<div class="container-fluid header-holder tutorials-header" id="header-holder">
+  <div class="container">
+    <div class="header-container">
+      <a class="header-logo" href="/" aria-label="Logo">
+        <img class="call-to-action-img" src="_static/images/logo.svg"/>
+      </a>
+
+      <div class="main-menu">
+        <ul>
+          <li>
+            <a href="/">Get Started</a>
+          </li>
+
+          <li>
+            <a href="https://qdrant.tech/blog/" target="_blank">Blog</a>
+          </li>
+
+          <li class="mr-4">
+            <div id="resourcesDropdownButton" data-toggle="resources-dropdown" class="resources-dropdown">
+              <a class="resource-option with-down-arrow">
+                Community
+              </a>
+              <div class="resources-dropdown-menu">
+                <a class="nav-dropdown-item" href="https://www.linkedin.com/company/qdrant/">
+                  <span class="dropdown-title">
+                    <i class="fa-brands fa-linkedin"></i>
+                    Linkedin
+                  </span>
+                </a>
+                <a class="nav-dropdown-item" href="https://twitter.com/qdrant_engine" target="_blank">
+                  <span class="dropdown-title">
+                    <i class="fa-brands fa-twitter"></i>
+                    Twitter
+                  </span>
+                </a>
+                <a class="nav-dropdown-item" href="https://discord.gg/tdtYvXjC4h">
+                  <span class="dropdown-title">
+                    <i class="fa-brands fa-discord"></i>
+                    Discord
+                  </span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <a href="https://qdrant.tech/" target="_blank">Qdrant</a>
+          </li>
+
+          <li>
+            <a href="https://github.com/qdrant/qdrant_client" target="_blank">
+              <i class="fa-brands fa-github"></i>
+              GitHub
+            </a>
+          </li>
+
+        </ul>
+      </div>
+
+      <a class="main-menu-open-button" href="#" data-behavior="open-mobile-menu"></a>
+    </div>
+  </div>
+</div>
+
+<body class="pytorch-body">
+
+   
+
+    
+
+    <div class="table-of-contents-link-wrapper">
+      <span>Table of Contents</span>
+      <a href="#" class="toggle-table-of-contents" data-behavior="toggle-table-of-contents"></a>
+    </div>
+
+    <nav data-toggle="wy-nav-shift" class="pytorch-left-menu" id="pytorch-left-menu">
+      <div class="pytorch-side-scroll">
+        <div class="pytorch-menu pytorch-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          <div class="pytorch-left-menu-search">
+            
+
+            
+              
+              
+            
+
+            
+
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search Docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+            
+          </div>
+
+          
+            
+            
+              
+            
+            
+              <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../qdrant_client.http.models.models.html">Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../qdrant_client.http.exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../qdrant_client.qdrant_client.html">QdrantClient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../qdrant_client.async_qdrant_client.html">AsyncQdrantClient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../qdrant_client.qdrant_fastembed.html">FastEmbed Mixin</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Complete Docs</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../qdrant_client.html">Complete Client API Docs</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <div class="pytorch-container">
+      <div class="pytorch-page-level-bar" id="pytorch-page-level-bar">
+        <div class="pytorch-breadcrumbs-wrapper">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="pytorch-breadcrumbs">
+    
+      <li>
+        <a href="../../index.html">
+            Docs
+        </a> &gt;
+      </li>
+
+        
+          <li><a href="../index.html">Module code</a> &gt;</li>
+        
+      <li>qdrant_client.qdrant_fastembed</li>
+    
+    
+      <li class="pytorch-breadcrumbs-aside">
+        
+      </li>
+    
+  </ul>
+
+  
+</div>
+        </div>
+
+        <div class="pytorch-shortcuts-wrapper" id="pytorch-shortcuts-wrapper">
+          Shortcuts
+        </div>
+      </div>
+
+      <section data-toggle="wy-nav-shift" id="pytorch-content-wrap" class="pytorch-content-wrap">
+        <div class="pytorch-content-left">
+          
+          <div class="rst-content">
+          
+            <div role="main" class="main-content" itemscope="itemscope" itemtype="http://schema.org/Article">
+             <article itemprop="articleBody" id="pytorch-article" class="pytorch-article">
+              
+  <h1>Source code for qdrant_client.qdrant_fastembed</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">tee</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">get_args</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">grpc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.common.client_warnings</span><span class="w"> </span><span class="kn">import</span> <span class="n">show_warning</span><span class="p">,</span> <span class="n">show_warning_once</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.client_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">QdrantBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.embed.embedder</span><span class="w"> </span><span class="kn">import</span> <span class="n">Embedder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.embed.model_embedder</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelEmbedder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.http</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.conversions</span><span class="w"> </span><span class="kn">import</span> <span class="n">common_types</span> <span class="k">as</span> <span class="n">types</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.conversions.conversion</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrpcToRest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.embed.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">INFERENCE_OBJECT_TYPES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.embed.schema_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelSchemaParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.hybrid.fusion</span><span class="w"> </span><span class="kn">import</span> <span class="n">reciprocal_rank_fusion</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.fastembed_common</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastEmbedMisc</span><span class="p">,</span> <span class="n">OnnxProvider</span>
+
+<span class="c1"># region imports used in deprecated methods</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client.fastembed_common</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">QueryResponse</span><span class="p">,</span>
+    <span class="n">TextEmbedding</span><span class="p">,</span>
+    <span class="n">SparseTextEmbedding</span><span class="p">,</span>
+    <span class="n">IDF_EMBEDDING_MODELS</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="c1"># endregion</span>
+
+
+<div class="viewcode-block" id="QdrantFastembedMixin"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">QdrantFastembedMixin</span><span class="p">(</span><span class="n">QdrantBase</span><span class="p">):</span>
+    <span class="n">DEFAULT_EMBEDDING_MODEL</span> <span class="o">=</span> <span class="s2">&quot;BAAI/bge-small-en&quot;</span>
+    <span class="n">DEFAULT_BATCH_SIZE</span> <span class="o">=</span> <span class="mi">8</span>
+    <span class="n">_FASTEMBED_INSTALLED</span><span class="p">:</span> <span class="nb">bool</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">:</span> <span class="n">ModelSchemaParser</span><span class="p">,</span> <span class="n">is_local_mode</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="n">_FASTEMBED_INSTALLED</span> <span class="o">=</span> <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">is_installed</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_embedding_model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sparse_embedding_model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_embedder</span> <span class="o">=</span> <span class="n">ModelEmbedder</span><span class="p">(</span><span class="n">parser</span><span class="o">=</span><span class="n">parser</span><span class="p">,</span> <span class="n">is_local_mode</span><span class="o">=</span><span class="n">is_local_mode</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.list_text_models"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_text_models">[docs]</a>    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_text_models</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">Distance</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Lists the supported dense text models.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            dict[str, tuple[int, models.Distance]]: A dict of model names, their dimensions and distance metrics.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">list_text_models</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.list_image_models"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_image_models">[docs]</a>    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_image_models</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">Distance</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Lists the supported image dense models.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            dict[str, tuple[int, models.Distance]]: A dict of model names, their dimensions and distance metrics.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">list_image_models</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.list_late_interaction_text_models"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_late_interaction_text_models">[docs]</a>    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_late_interaction_text_models</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">Distance</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Lists the supported late interaction text models.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            dict[str, tuple[int, models.Distance]]: A dict of model names, their dimensions and distance metrics.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">list_late_interaction_text_models</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.list_late_interaction_multimodal_models"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_late_interaction_multimodal_models">[docs]</a>    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_late_interaction_multimodal_models</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">Distance</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Lists the supported late interaction multimodal models.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            dict[str, tuple[int, models.Distance]]: A dict of model names, their dimensions and distance metrics.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">list_late_interaction_multimodal_models</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.list_sparse_models"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.list_sparse_models">[docs]</a>    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_sparse_models</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Lists the supported sparse text models.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            dict[str, dict[str, Any]]: A dict of model names and their descriptions.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">list_sparse_models</span><span class="p">()</span></div>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">embedding_model_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_embedding_model_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_embedding_model_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_EMBEDDING_MODEL</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_embedding_model_name</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sparse_embedding_model_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sparse_embedding_model_name</span>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.set_model"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.set_model">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_model</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">embedding_model_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">max_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">providers</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="s2">&quot;OnnxProvider&quot;</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">cuda</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">device_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">lazy_load</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set embedding model to use for encoding documents and queries.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            embedding_model_name: One of the supported embedding models. See `SUPPORTED_EMBEDDING_MODELS` for details.</span>
+<span class="sd">            max_length (int, optional): Deprecated. Defaults to None.</span>
+<span class="sd">            cache_dir (str, optional): The path to the cache directory.</span>
+<span class="sd">                Can be set using the `FASTEMBED_CACHE_PATH` env variable.</span>
+<span class="sd">                Defaults to `fastembed_cache` in the system&#39;s temp directory.</span>
+<span class="sd">            threads (int, optional): The number of threads single onnxruntime session can use. Defaults to None.</span>
+<span class="sd">            providers: The list of onnx providers (with or without options) to use. Defaults to None.</span>
+<span class="sd">                Example configuration:</span>
+<span class="sd">                https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#configuration-options</span>
+<span class="sd">            cuda (bool, optional): Whether to use cuda for inference. Mutually exclusive with `providers`</span>
+<span class="sd">                Defaults to False.</span>
+<span class="sd">            device_ids (Optional[list[int]], optional): The list of device ids to use for data parallel processing in</span>
+<span class="sd">                workers. Should be used with `cuda=True`, mutually exclusive with `providers`. Defaults to None.</span>
+<span class="sd">            lazy_load (bool, optional): Whether to load the model during class initialization or on demand.</span>
+<span class="sd">                Should be set to True when using multiple-gpu and parallel encoding. Defaults to False.</span>
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If embedding model is not supported.</span>
+<span class="sd">            ImportError: If fastembed is not installed.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="n">max_length</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">show_warning</span><span class="p">(</span>
+                <span class="n">message</span><span class="o">=</span><span class="s2">&quot;max_length parameter is deprecated and will be removed in the future. &quot;</span>
+                <span class="s2">&quot;It&#39;s not used by fastembed models.&quot;</span><span class="p">,</span>
+                <span class="n">category</span><span class="o">=</span><span class="ne">DeprecationWarning</span><span class="p">,</span>
+                <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_init_model</span><span class="p">(</span>
+            <span class="n">model_name</span><span class="o">=</span><span class="n">embedding_model_name</span><span class="p">,</span>
+            <span class="n">cache_dir</span><span class="o">=</span><span class="n">cache_dir</span><span class="p">,</span>
+            <span class="n">threads</span><span class="o">=</span><span class="n">threads</span><span class="p">,</span>
+            <span class="n">providers</span><span class="o">=</span><span class="n">providers</span><span class="p">,</span>
+            <span class="n">cuda</span><span class="o">=</span><span class="n">cuda</span><span class="p">,</span>
+            <span class="n">device_ids</span><span class="o">=</span><span class="n">device_ids</span><span class="p">,</span>
+            <span class="n">lazy_load</span><span class="o">=</span><span class="n">lazy_load</span><span class="p">,</span>
+            <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_embedding_model_name</span> <span class="o">=</span> <span class="n">embedding_model_name</span></div>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.set_sparse_model"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.set_sparse_model">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_sparse_model</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">embedding_model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">providers</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="s2">&quot;OnnxProvider&quot;</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">cuda</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">device_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">lazy_load</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set sparse embedding model to use for hybrid search over documents in combination with dense embeddings.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            embedding_model_name: One of the supported sparse embedding models. See `SUPPORTED_SPARSE_EMBEDDING_MODELS` for details.</span>
+<span class="sd">                        If None, sparse embeddings will not be used.</span>
+<span class="sd">            cache_dir (str, optional): The path to the cache directory.</span>
+<span class="sd">                                       Can be set using the `FASTEMBED_CACHE_PATH` env variable.</span>
+<span class="sd">                                       Defaults to `fastembed_cache` in the system&#39;s temp directory.</span>
+<span class="sd">            threads (int, optional): The number of threads single onnxruntime session can use. Defaults to None.</span>
+<span class="sd">            providers: The list of onnx providers (with or without options) to use. Defaults to None.</span>
+<span class="sd">                Example configuration:</span>
+<span class="sd">                https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#configuration-options</span>
+<span class="sd">            cuda (bool, optional): Whether to use cuda for inference. Mutually exclusive with `providers`</span>
+<span class="sd">                Defaults to False.</span>
+<span class="sd">            device_ids (Optional[list[int]], optional): The list of device ids to use for data parallel processing in</span>
+<span class="sd">                workers. Should be used with `cuda=True`, mutually exclusive with `providers`. Defaults to None.</span>
+<span class="sd">            lazy_load (bool, optional): Whether to load the model during class initialization or on demand.</span>
+<span class="sd">                Should be set to True when using multiple-gpu and parallel encoding. Defaults to False.</span>
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If embedding model is not supported.</span>
+<span class="sd">            ImportError: If fastembed is not installed.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">embedding_model_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_init_sparse_model</span><span class="p">(</span>
+                <span class="n">model_name</span><span class="o">=</span><span class="n">embedding_model_name</span><span class="p">,</span>
+                <span class="n">cache_dir</span><span class="o">=</span><span class="n">cache_dir</span><span class="p">,</span>
+                <span class="n">threads</span><span class="o">=</span><span class="n">threads</span><span class="p">,</span>
+                <span class="n">providers</span><span class="o">=</span><span class="n">providers</span><span class="p">,</span>
+                <span class="n">cuda</span><span class="o">=</span><span class="n">cuda</span><span class="p">,</span>
+                <span class="n">device_ids</span><span class="o">=</span><span class="n">device_ids</span><span class="p">,</span>
+                <span class="n">lazy_load</span><span class="o">=</span><span class="n">lazy_load</span><span class="p">,</span>
+                <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sparse_embedding_model_name</span> <span class="o">=</span> <span class="n">embedding_model_name</span></div>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_model_params</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">Distance</span><span class="p">]:</span>
+        <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">import_fastembed</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">descriptions</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">list_text_models</span><span class="p">(),</span>
+            <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">list_image_models</span><span class="p">(),</span>
+            <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">list_late_interaction_text_models</span><span class="p">(),</span>
+            <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">list_late_interaction_multimodal_models</span><span class="p">(),</span>
+        <span class="p">):</span>
+            <span class="k">if</span> <span class="n">params</span> <span class="o">:=</span> <span class="n">descriptions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">model_name</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">params</span>
+
+        <span class="k">if</span> <span class="n">model_name</span> <span class="ow">in</span> <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">list_sparse_models</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;Sparse embeddings do not return fixed embedding size and distance type&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported embedding model: </span><span class="si">{</span><span class="n">model_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_or_init_model</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">providers</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="s2">&quot;OnnxProvider&quot;</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">deprecated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;TextEmbedding&quot;</span><span class="p">:</span>
+        <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">import_fastembed</span><span class="p">()</span>
+
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_model_embedder</span><span class="o">.</span><span class="n">embedder</span><span class="p">,</span> <span class="n">Embedder</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_embedder</span><span class="o">.</span><span class="n">embedder</span><span class="o">.</span><span class="n">get_or_init_model</span><span class="p">(</span>
+            <span class="n">model_name</span><span class="o">=</span><span class="n">model_name</span><span class="p">,</span>
+            <span class="n">cache_dir</span><span class="o">=</span><span class="n">cache_dir</span><span class="p">,</span>
+            <span class="n">threads</span><span class="o">=</span><span class="n">threads</span><span class="p">,</span>
+            <span class="n">providers</span><span class="o">=</span><span class="n">providers</span><span class="p">,</span>
+            <span class="n">deprecated</span><span class="o">=</span><span class="n">deprecated</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_or_init_sparse_model</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">providers</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="s2">&quot;OnnxProvider&quot;</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">deprecated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;SparseTextEmbedding&quot;</span><span class="p">:</span>
+        <span class="n">FastEmbedMisc</span><span class="o">.</span><span class="n">import_fastembed</span><span class="p">()</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_model_embedder</span><span class="o">.</span><span class="n">embedder</span><span class="p">,</span> <span class="n">Embedder</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_embedder</span><span class="o">.</span><span class="n">embedder</span><span class="o">.</span><span class="n">get_or_init_sparse_model</span><span class="p">(</span>
+            <span class="n">model_name</span><span class="o">=</span><span class="n">model_name</span><span class="p">,</span>
+            <span class="n">cache_dir</span><span class="o">=</span><span class="n">cache_dir</span><span class="p">,</span>
+            <span class="n">threads</span><span class="o">=</span><span class="n">threads</span><span class="p">,</span>
+            <span class="n">providers</span><span class="o">=</span><span class="n">providers</span><span class="p">,</span>
+            <span class="n">deprecated</span><span class="o">=</span><span class="n">deprecated</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_embed_documents</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">documents</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="n">embedding_model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_EMBEDDING_MODEL</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">32</span><span class="p">,</span>
+        <span class="n">embed_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;default&quot;</span><span class="p">,</span>
+        <span class="n">parallel</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]]:</span>
+        <span class="n">embedding_model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_init_model</span><span class="p">(</span><span class="n">model_name</span><span class="o">=</span><span class="n">embedding_model_name</span><span class="p">,</span> <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">documents_a</span><span class="p">,</span> <span class="n">documents_b</span> <span class="o">=</span> <span class="n">tee</span><span class="p">(</span><span class="n">documents</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">embed_type</span> <span class="o">==</span> <span class="s2">&quot;passage&quot;</span><span class="p">:</span>
+            <span class="n">vectors_iter</span> <span class="o">=</span> <span class="n">embedding_model</span><span class="o">.</span><span class="n">passage_embed</span><span class="p">(</span>
+                <span class="n">documents_a</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">parallel</span><span class="o">=</span><span class="n">parallel</span>
+            <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">embed_type</span> <span class="o">==</span> <span class="s2">&quot;query&quot;</span><span class="p">:</span>
+            <span class="n">vectors_iter</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="nb">list</span><span class="p">(</span><span class="n">embedding_model</span><span class="o">.</span><span class="n">query_embed</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">query</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">query</span> <span class="ow">in</span> <span class="n">documents_a</span>
+            <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">embed_type</span> <span class="o">==</span> <span class="s2">&quot;default&quot;</span><span class="p">:</span>
+            <span class="n">vectors_iter</span> <span class="o">=</span> <span class="n">embedding_model</span><span class="o">.</span><span class="n">embed</span><span class="p">(</span>
+                <span class="n">documents_a</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">parallel</span><span class="o">=</span><span class="n">parallel</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown embed type: </span><span class="si">{</span><span class="n">embed_type</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">vector</span><span class="p">,</span> <span class="n">doc</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">vectors_iter</span><span class="p">,</span> <span class="n">documents_b</span><span class="p">):</span>
+            <span class="k">yield</span> <span class="n">doc</span><span class="p">,</span> <span class="n">vector</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_sparse_embed_documents</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">documents</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="n">embedding_model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_EMBEDDING_MODEL</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">32</span><span class="p">,</span>
+        <span class="n">parallel</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">types</span><span class="o">.</span><span class="n">SparseVector</span><span class="p">]:</span>
+        <span class="n">sparse_embedding_model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_init_sparse_model</span><span class="p">(</span>
+            <span class="n">model_name</span><span class="o">=</span><span class="n">embedding_model_name</span><span class="p">,</span> <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+
+        <span class="n">vectors_iter</span> <span class="o">=</span> <span class="n">sparse_embedding_model</span><span class="o">.</span><span class="n">embed</span><span class="p">(</span>
+            <span class="n">documents</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">parallel</span><span class="o">=</span><span class="n">parallel</span>
+        <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">sparse_vector</span> <span class="ow">in</span> <span class="n">vectors_iter</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">types</span><span class="o">.</span><span class="n">SparseVector</span><span class="p">(</span>
+                <span class="n">indices</span><span class="o">=</span><span class="n">sparse_vector</span><span class="o">.</span><span class="n">indices</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                <span class="n">values</span><span class="o">=</span><span class="n">sparse_vector</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+            <span class="p">)</span>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.get_vector_field_name"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_vector_field_name">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_vector_field_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Returns name of the vector field in qdrant collection, used by current fastembed model.</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            Name of the vector field.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">model_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">embedding_model_name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;fast-</span><span class="si">{</span><span class="n">model_name</span><span class="si">}</span><span class="s2">&quot;</span></div>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.get_sparse_vector_field_name"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_sparse_vector_field_name">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_sparse_vector_field_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Returns name of the vector field in qdrant collection, used by current fastembed model.</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            Name of the vector field.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">sparse_embedding_model_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">model_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sparse_embedding_model_name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;fast-sparse-</span><span class="si">{</span><span class="n">model_name</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_scored_points_to_query_responses</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">scored_points</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">types</span><span class="o">.</span><span class="n">ScoredPoint</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">QueryResponse</span><span class="p">]:</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">vector_field_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_vector_field_name</span><span class="p">()</span>
+        <span class="n">sparse_vector_field_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_sparse_vector_field_name</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">scored_point</span> <span class="ow">in</span> <span class="n">scored_points</span><span class="p">:</span>
+            <span class="n">embedding</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">scored_point</span><span class="o">.</span><span class="n">vector</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">vector_field_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scored_point</span><span class="o">.</span><span class="n">vector</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span>
+                <span class="k">else</span> <span class="kc">None</span>
+            <span class="p">)</span>
+            <span class="n">sparse_embedding</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">sparse_vector_field_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">sparse_embedding</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">scored_point</span><span class="o">.</span><span class="n">vector</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">sparse_vector_field_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scored_point</span><span class="o">.</span><span class="n">vector</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span>
+                    <span class="k">else</span> <span class="kc">None</span>
+                <span class="p">)</span>
+
+            <span class="n">response</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">QueryResponse</span><span class="p">(</span>
+                    <span class="nb">id</span><span class="o">=</span><span class="n">scored_point</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                    <span class="n">embedding</span><span class="o">=</span><span class="n">embedding</span><span class="p">,</span>
+                    <span class="n">sparse_embedding</span><span class="o">=</span><span class="n">sparse_embedding</span><span class="p">,</span>
+                    <span class="n">metadata</span><span class="o">=</span><span class="n">scored_point</span><span class="o">.</span><span class="n">payload</span><span class="p">,</span>
+                    <span class="n">document</span><span class="o">=</span><span class="n">scored_point</span><span class="o">.</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;document&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">),</span>
+                    <span class="n">score</span><span class="o">=</span><span class="n">scored_point</span><span class="o">.</span><span class="n">score</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">response</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_points_iterator</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">ids</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">ExtendedPointId</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">metadata</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">encoded_docs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]],</span>
+        <span class="n">ids_accumulator</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
+        <span class="n">sparse_vectors</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">types</span><span class="o">.</span><span class="n">SparseVector</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">PointStruct</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">ids</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">metadata</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">metadata</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="p">{},</span> <span class="kc">None</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">sparse_vectors</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">sparse_vectors</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+
+        <span class="n">vector_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_vector_field_name</span><span class="p">()</span>
+        <span class="n">sparse_vector_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_sparse_vector_field_name</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">meta</span><span class="p">,</span> <span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">vector</span><span class="p">),</span> <span class="n">sparse_vector</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+            <span class="n">ids</span><span class="p">,</span> <span class="n">metadata</span><span class="p">,</span> <span class="n">encoded_docs</span><span class="p">,</span> <span class="n">sparse_vectors</span>
+        <span class="p">):</span>
+            <span class="n">ids_accumulator</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
+            <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;document&quot;</span><span class="p">:</span> <span class="n">doc</span><span class="p">,</span> <span class="o">**</span><span class="n">meta</span><span class="p">}</span>
+            <span class="n">point_vector</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">Vector</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">vector_name</span><span class="p">:</span> <span class="n">vector</span><span class="p">}</span>
+            <span class="k">if</span> <span class="n">sparse_vector_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">sparse_vector</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">point_vector</span><span class="p">[</span><span class="n">sparse_vector_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">sparse_vector</span>
+            <span class="k">yield</span> <span class="n">models</span><span class="o">.</span><span class="n">PointStruct</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">idx</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">payload</span><span class="p">,</span> <span class="n">vector</span><span class="o">=</span><span class="n">point_vector</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_collection_info</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">collection_info</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">CollectionInfo</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">embeddings_size</span><span class="p">,</span> <span class="n">distance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_model_params</span><span class="p">(</span><span class="n">model_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">embedding_model_name</span><span class="p">)</span>
+        <span class="n">vector_field_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_vector_field_name</span><span class="p">()</span>
+
+        <span class="c1"># Check if collection has compatible vector params</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span>
+            <span class="n">collection_info</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">vectors</span><span class="p">,</span> <span class="nb">dict</span>
+        <span class="p">),</span> <span class="sa">f</span><span class="s2">&quot;Collection have incompatible vector params: </span><span class="si">{</span><span class="n">collection_info</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">vectors</span><span class="si">}</span><span class="s2">&quot;</span>
+
+        <span class="k">assert</span> <span class="p">(</span>
+            <span class="n">vector_field_name</span> <span class="ow">in</span> <span class="n">collection_info</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">vectors</span>
+        <span class="p">),</span> <span class="sa">f</span><span class="s2">&quot;Collection have incompatible vector params: </span><span class="si">{</span><span class="n">collection_info</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">vectors</span><span class="si">}</span><span class="s2">, expected </span><span class="si">{</span><span class="n">vector_field_name</span><span class="si">}</span><span class="s2">&quot;</span>
+
+        <span class="n">vector_params</span> <span class="o">=</span> <span class="n">collection_info</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">vectors</span><span class="p">[</span><span class="n">vector_field_name</span><span class="p">]</span>
+
+        <span class="k">assert</span> <span class="p">(</span>
+            <span class="n">embeddings_size</span> <span class="o">==</span> <span class="n">vector_params</span><span class="o">.</span><span class="n">size</span>
+        <span class="p">),</span> <span class="sa">f</span><span class="s2">&quot;Embedding size mismatch: </span><span class="si">{</span><span class="n">embeddings_size</span><span class="si">}</span><span class="s2"> != </span><span class="si">{</span><span class="n">vector_params</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">&quot;</span>
+
+        <span class="k">assert</span> <span class="p">(</span>
+            <span class="n">distance</span> <span class="o">==</span> <span class="n">vector_params</span><span class="o">.</span><span class="n">distance</span>
+        <span class="p">),</span> <span class="sa">f</span><span class="s2">&quot;Distance mismatch: </span><span class="si">{</span><span class="n">distance</span><span class="si">}</span><span class="s2"> != </span><span class="si">{</span><span class="n">vector_params</span><span class="o">.</span><span class="n">distance</span><span class="si">}</span><span class="s2">&quot;</span>
+
+        <span class="n">sparse_vector_field_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_sparse_vector_field_name</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">sparse_vector_field_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="p">(</span>
+                <span class="n">sparse_vector_field_name</span> <span class="ow">in</span> <span class="n">collection_info</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">sparse_vectors</span>
+            <span class="p">),</span> <span class="sa">f</span><span class="s2">&quot;Collection have incompatible vector params: </span><span class="si">{</span><span class="n">collection_info</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">vectors</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">sparse_embedding_model_name</span> <span class="ow">in</span> <span class="n">IDF_EMBEDDING_MODELS</span><span class="p">:</span>
+                <span class="n">modifier</span> <span class="o">=</span> <span class="n">collection_info</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">sparse_vectors</span><span class="p">[</span>
+                    <span class="n">sparse_vector_field_name</span>
+                <span class="p">]</span><span class="o">.</span><span class="n">modifier</span>
+                <span class="k">assert</span> <span class="p">(</span>
+                    <span class="n">modifier</span> <span class="o">==</span> <span class="n">models</span><span class="o">.</span><span class="n">Modifier</span><span class="o">.</span><span class="n">IDF</span>
+                <span class="p">),</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sparse_embedding_model_name</span><span class="si">}</span><span class="s2"> requires modifier IDF, current modifier is </span><span class="si">{</span><span class="n">modifier</span><span class="si">}</span><span class="s2">&quot;</span>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.get_embedding_size"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_embedding_size">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_embedding_size</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the size of the embeddings produced by the specified model.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            model_name: optional, the name of the model to get the embedding size for. If None, the default model will</span>
+<span class="sd">                be used.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: the size of the embeddings produced by the model.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If sparse model name is passed or model is not found in the supported models.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">model_name</span> <span class="o">=</span> <span class="n">model_name</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">embedding_model_name</span>
+        <span class="n">embeddings_size</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_model_params</span><span class="p">(</span><span class="n">model_name</span><span class="o">=</span><span class="n">model_name</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">embeddings_size</span></div>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.get_fastembed_vector_params"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_fastembed_vector_params">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_fastembed_vector_params</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">on_disk</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">quantization_config</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">QuantizationConfig</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">hnsw_config</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">HnswConfigDiff</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">VectorParams</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Generates vector configuration, compatible with fastembed models.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            on_disk: if True, vectors will be stored on disk. If None, default value will be used.</span>
+<span class="sd">            quantization_config: Quantization configuration. If None, quantization will be disabled.</span>
+<span class="sd">            hnsw_config: HNSW configuration. If None, default configuration will be used.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Configuration for `vectors_config` argument in `create_collection` method.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">vector_field_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_vector_field_name</span><span class="p">()</span>
+        <span class="n">embeddings_size</span><span class="p">,</span> <span class="n">distance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_model_params</span><span class="p">(</span><span class="n">model_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">embedding_model_name</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="n">vector_field_name</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">VectorParams</span><span class="p">(</span>
+                <span class="n">size</span><span class="o">=</span><span class="n">embeddings_size</span><span class="p">,</span>
+                <span class="n">distance</span><span class="o">=</span><span class="n">distance</span><span class="p">,</span>
+                <span class="n">on_disk</span><span class="o">=</span><span class="n">on_disk</span><span class="p">,</span>
+                <span class="n">quantization_config</span><span class="o">=</span><span class="n">quantization_config</span><span class="p">,</span>
+                <span class="n">hnsw_config</span><span class="o">=</span><span class="n">hnsw_config</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">}</span></div>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.get_fastembed_sparse_vector_params"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_fastembed_sparse_vector_params">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_fastembed_sparse_vector_params</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">on_disk</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">modifier</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">Modifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">SparseVectorParams</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Generates vector configuration, compatible with fastembed sparse models.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            on_disk: if True, vectors will be stored on disk. If None, default value will be used.</span>
+<span class="sd">            modifier: Sparse vector queries modifier. E.g. Modifier.IDF for idf-based rescoring. Default: None.</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            Configuration for `vectors_config` argument in `create_collection` method.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">vector_field_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_sparse_vector_field_name</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">sparse_embedding_model_name</span> <span class="ow">in</span> <span class="n">IDF_EMBEDDING_MODELS</span><span class="p">:</span>
+            <span class="n">modifier</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">Modifier</span><span class="o">.</span><span class="n">IDF</span> <span class="k">if</span> <span class="n">modifier</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">modifier</span>
+
+        <span class="k">if</span> <span class="n">vector_field_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="n">vector_field_name</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">SparseVectorParams</span><span class="p">(</span>
+                <span class="n">index</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">SparseIndexParams</span><span class="p">(</span>
+                    <span class="n">on_disk</span><span class="o">=</span><span class="n">on_disk</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="n">modifier</span><span class="o">=</span><span class="n">modifier</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">}</span></div>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.add"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.add">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">collection_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">documents</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="n">metadata</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">ids</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">ExtendedPointId</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">32</span><span class="p">,</span>
+        <span class="n">parallel</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Adds text documents into qdrant collection.</span>
+<span class="sd">        If collection does not exist, it will be created with default parameters.</span>
+<span class="sd">        Metadata in combination with documents will be added as payload.</span>
+<span class="sd">        Documents will be embedded using the specified embedding model.</span>
+
+<span class="sd">        If you want to use your own vectors, use `upsert` method instead.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            collection_name (str):</span>
+<span class="sd">                Name of the collection to add documents to.</span>
+<span class="sd">            documents (Iterable[str]):</span>
+<span class="sd">                List of documents to embed and add to the collection.</span>
+<span class="sd">            metadata (Iterable[dict[str, Any]], optional):</span>
+<span class="sd">                List of metadata dicts. Defaults to None.</span>
+<span class="sd">            ids (Iterable[models.ExtendedPointId], optional):</span>
+<span class="sd">                List of ids to assign to documents.</span>
+<span class="sd">                If not specified, UUIDs will be generated. Defaults to None.</span>
+<span class="sd">            batch_size (int, optional):</span>
+<span class="sd">                How many documents to embed and upload in single request. Defaults to 32.</span>
+<span class="sd">            parallel (Optional[int], optional):</span>
+<span class="sd">                How many parallel workers to use for embedding. Defaults to None.</span>
+<span class="sd">                If number is specified, data-parallel process will be used.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ImportError: If fastembed is not installed.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            List of IDs of added documents. If no ids provided, UUIDs will be randomly generated on client side.</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">show_warning_once</span><span class="p">(</span>
+            <span class="s2">&quot;`add` method has been deprecated and will be removed in 1.17. &quot;</span>
+            <span class="s2">&quot;Instead, inference can be done internally within regular methods like `upsert` by wrapping &quot;</span>
+            <span class="s2">&quot;data into `models.Document` or `models.Image`.&quot;</span>
+        <span class="p">)</span>
+
+        <span class="c1"># check if we have fastembed installed</span>
+        <span class="n">encoded_docs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_embed_documents</span><span class="p">(</span>
+            <span class="n">documents</span><span class="o">=</span><span class="n">documents</span><span class="p">,</span>
+            <span class="n">embedding_model_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">embedding_model_name</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
+            <span class="n">embed_type</span><span class="o">=</span><span class="s2">&quot;passage&quot;</span><span class="p">,</span>
+            <span class="n">parallel</span><span class="o">=</span><span class="n">parallel</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">encoded_sparse_docs</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">sparse_embedding_model_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">encoded_sparse_docs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sparse_embed_documents</span><span class="p">(</span>
+                <span class="n">documents</span><span class="o">=</span><span class="n">documents</span><span class="p">,</span>
+                <span class="n">embedding_model_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sparse_embedding_model_name</span><span class="p">,</span>
+                <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
+                <span class="n">parallel</span><span class="o">=</span><span class="n">parallel</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Check if collection by same name exists, if not, create it</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">collection_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_collection</span><span class="p">(</span><span class="n">collection_name</span><span class="o">=</span><span class="n">collection_name</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">create_collection</span><span class="p">(</span>
+                <span class="n">collection_name</span><span class="o">=</span><span class="n">collection_name</span><span class="p">,</span>
+                <span class="n">vectors_config</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_fastembed_vector_params</span><span class="p">(),</span>
+                <span class="n">sparse_vectors_config</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_fastembed_sparse_vector_params</span><span class="p">(),</span>
+            <span class="p">)</span>
+            <span class="n">collection_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_collection</span><span class="p">(</span><span class="n">collection_name</span><span class="o">=</span><span class="n">collection_name</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_collection_info</span><span class="p">(</span><span class="n">collection_info</span><span class="p">)</span>
+
+        <span class="n">inserted_ids</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="n">points</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_points_iterator</span><span class="p">(</span>
+            <span class="n">ids</span><span class="o">=</span><span class="n">ids</span><span class="p">,</span>
+            <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+            <span class="n">encoded_docs</span><span class="o">=</span><span class="n">encoded_docs</span><span class="p">,</span>
+            <span class="n">ids_accumulator</span><span class="o">=</span><span class="n">inserted_ids</span><span class="p">,</span>
+            <span class="n">sparse_vectors</span><span class="o">=</span><span class="n">encoded_sparse_docs</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">upload_points</span><span class="p">(</span>
+            <span class="n">collection_name</span><span class="o">=</span><span class="n">collection_name</span><span class="p">,</span>
+            <span class="n">points</span><span class="o">=</span><span class="n">points</span><span class="p">,</span>
+            <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">parallel</span><span class="o">=</span><span class="n">parallel</span> <span class="ow">or</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">inserted_ids</span></div>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.query"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.query">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">query</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">collection_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">query_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">query_filter</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">Filter</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">QueryResponse</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Search for documents in a collection.</span>
+<span class="sd">        This method automatically embeds the query text using the specified embedding model.</span>
+<span class="sd">        If you want to use your own query vector, use `search` method instead.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            collection_name: Collection to search in</span>
+<span class="sd">            query_text:</span>
+<span class="sd">                Text to search for. This text will be embedded using the specified embedding model.</span>
+<span class="sd">                And then used as a query vector.</span>
+<span class="sd">            query_filter:</span>
+<span class="sd">                - Exclude vectors which doesn&#39;t fit given conditions.</span>
+<span class="sd">                - If `None` - search among all vectors</span>
+<span class="sd">            limit: How many results return</span>
+<span class="sd">            **kwargs: Additional search parameters. See `qdrant_client.models.QueryRequest` for details.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list[types.ScoredPoint]: List of scored points.</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">show_warning_once</span><span class="p">(</span>
+            <span class="s2">&quot;`query` method has been deprecated and will be removed in 1.17. &quot;</span>
+            <span class="s2">&quot;Instead, inference can be done internally within regular methods like `query_points` by wrapping &quot;</span>
+            <span class="s2">&quot;data into `models.Document` or `models.Image`.&quot;</span>
+        <span class="p">)</span>
+        <span class="n">embedding_model_inst</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_init_model</span><span class="p">(</span>
+            <span class="n">model_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">embedding_model_name</span><span class="p">,</span> <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+        <span class="n">embeddings</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">embedding_model_inst</span><span class="o">.</span><span class="n">query_embed</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">query_text</span><span class="p">))</span>
+        <span class="n">query_vector</span> <span class="o">=</span> <span class="n">embeddings</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">sparse_embedding_model_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scored_points_to_query_responses</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">query_points</span><span class="p">(</span>
+                    <span class="n">collection_name</span><span class="o">=</span><span class="n">collection_name</span><span class="p">,</span>
+                    <span class="n">query</span><span class="o">=</span><span class="n">query_vector</span><span class="p">,</span>
+                    <span class="n">using</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_vector_field_name</span><span class="p">(),</span>
+                    <span class="n">query_filter</span><span class="o">=</span><span class="n">query_filter</span><span class="p">,</span>
+                    <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span>
+                    <span class="n">with_payload</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+                <span class="p">)</span><span class="o">.</span><span class="n">points</span>
+            <span class="p">)</span>
+
+        <span class="n">sparse_embedding_model_inst</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_init_sparse_model</span><span class="p">(</span>
+            <span class="n">model_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sparse_embedding_model_name</span><span class="p">,</span> <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+        <span class="n">sparse_vector</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">sparse_embedding_model_inst</span><span class="o">.</span><span class="n">query_embed</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">query_text</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">sparse_query_vector</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">SparseVector</span><span class="p">(</span>
+            <span class="n">indices</span><span class="o">=</span><span class="n">sparse_vector</span><span class="o">.</span><span class="n">indices</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+            <span class="n">values</span><span class="o">=</span><span class="n">sparse_vector</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+        <span class="p">)</span>
+
+        <span class="n">dense_request</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">QueryRequest</span><span class="p">(</span>
+            <span class="n">query</span><span class="o">=</span><span class="n">query_vector</span><span class="p">,</span>
+            <span class="n">using</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_vector_field_name</span><span class="p">(),</span>
+            <span class="nb">filter</span><span class="o">=</span><span class="n">query_filter</span><span class="p">,</span>
+            <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span>
+            <span class="n">with_payload</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">sparse_request</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">QueryRequest</span><span class="p">(</span>
+            <span class="n">query</span><span class="o">=</span><span class="n">sparse_query_vector</span><span class="p">,</span>
+            <span class="n">using</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_sparse_vector_field_name</span><span class="p">(),</span>
+            <span class="nb">filter</span><span class="o">=</span><span class="n">query_filter</span><span class="p">,</span>
+            <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span>
+            <span class="n">with_payload</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">dense_request_response</span><span class="p">,</span> <span class="n">sparse_request_response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_batch_points</span><span class="p">(</span>
+            <span class="n">collection_name</span><span class="o">=</span><span class="n">collection_name</span><span class="p">,</span> <span class="n">requests</span><span class="o">=</span><span class="p">[</span><span class="n">dense_request</span><span class="p">,</span> <span class="n">sparse_request</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scored_points_to_query_responses</span><span class="p">(</span>
+            <span class="n">reciprocal_rank_fusion</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">dense_request_response</span><span class="o">.</span><span class="n">points</span><span class="p">,</span> <span class="n">sparse_request_response</span><span class="o">.</span><span class="n">points</span><span class="p">],</span> <span class="n">limit</span><span class="o">=</span><span class="n">limit</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
+
+<div class="viewcode-block" id="QdrantFastembedMixin.query_batch"><a class="viewcode-back" href="../../qdrant_client.qdrant_fastembed.html#qdrant_client.qdrant_fastembed.QdrantFastembedMixin.query_batch">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">query_batch</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">collection_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">query_texts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="n">query_filter</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">Filter</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">QueryResponse</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Search for documents in a collection with batched query.</span>
+<span class="sd">        This method automatically embeds the query text using the specified embedding model.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            collection_name: Collection to search in</span>
+<span class="sd">            query_texts:</span>
+<span class="sd">                A list of texts to search for. Each text will be embedded using the specified embedding model.</span>
+<span class="sd">                And then used as a query vector for a separate search requests.</span>
+<span class="sd">            query_filter:</span>
+<span class="sd">                - Exclude vectors which doesn&#39;t fit given conditions.</span>
+<span class="sd">                - If `None` - search among all vectors</span>
+<span class="sd">                This filter will be applied to all search requests.</span>
+<span class="sd">            limit: How many results return</span>
+<span class="sd">            **kwargs: Additional search parameters. See `qdrant_client.models.QueryRequest` for details.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list[list[QueryResponse]]: List of lists of responses for each query text.</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">show_warning_once</span><span class="p">(</span>
+            <span class="s2">&quot;`query_batch` method has been deprecated and will be removed in 1.17. &quot;</span>
+            <span class="s2">&quot;Instead, inference can be done internally within regular methods like `query_batch_points` by wrapping &quot;</span>
+            <span class="s2">&quot;data into `models.Document` or `models.Image`.&quot;</span>
+        <span class="p">)</span>
+        <span class="n">embedding_model_inst</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_init_model</span><span class="p">(</span>
+            <span class="n">model_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">embedding_model_name</span><span class="p">,</span> <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+        <span class="n">query_vectors</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">embedding_model_inst</span><span class="o">.</span><span class="n">query_embed</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">query_texts</span><span class="p">))</span>
+        <span class="n">requests</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">vector</span> <span class="ow">in</span> <span class="n">query_vectors</span><span class="p">:</span>
+            <span class="n">request</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">QueryRequest</span><span class="p">(</span>
+                <span class="n">query</span><span class="o">=</span><span class="n">vector</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                <span class="n">using</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_vector_field_name</span><span class="p">(),</span>
+                <span class="nb">filter</span><span class="o">=</span><span class="n">query_filter</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span>
+                <span class="n">with_payload</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="n">requests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">sparse_embedding_model_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">responses</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_batch_points</span><span class="p">(</span>
+                <span class="n">collection_name</span><span class="o">=</span><span class="n">collection_name</span><span class="p">,</span>
+                <span class="n">requests</span><span class="o">=</span><span class="n">requests</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="p">[</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_scored_points_to_query_responses</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">points</span><span class="p">)</span> <span class="k">for</span> <span class="n">response</span> <span class="ow">in</span> <span class="n">responses</span>
+            <span class="p">]</span>
+
+        <span class="n">sparse_embedding_model_inst</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_or_init_sparse_model</span><span class="p">(</span>
+            <span class="n">model_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sparse_embedding_model_name</span><span class="p">,</span> <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+        <span class="n">sparse_query_vectors</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">models</span><span class="o">.</span><span class="n">SparseVector</span><span class="p">(</span>
+                <span class="n">indices</span><span class="o">=</span><span class="n">sparse_vector</span><span class="o">.</span><span class="n">indices</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                <span class="n">values</span><span class="o">=</span><span class="n">sparse_vector</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">sparse_vector</span> <span class="ow">in</span> <span class="n">sparse_embedding_model_inst</span><span class="o">.</span><span class="n">embed</span><span class="p">(</span><span class="n">documents</span><span class="o">=</span><span class="n">query_texts</span><span class="p">)</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">sparse_vector</span> <span class="ow">in</span> <span class="n">sparse_query_vectors</span><span class="p">:</span>
+            <span class="n">request</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">QueryRequest</span><span class="p">(</span>
+                <span class="n">using</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_sparse_vector_field_name</span><span class="p">(),</span>
+                <span class="n">query</span><span class="o">=</span><span class="n">sparse_vector</span><span class="p">,</span>
+                <span class="nb">filter</span><span class="o">=</span><span class="n">query_filter</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span>
+                <span class="n">with_payload</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="n">requests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+
+        <span class="n">responses</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_batch_points</span><span class="p">(</span>
+            <span class="n">collection_name</span><span class="o">=</span><span class="n">collection_name</span><span class="p">,</span>
+            <span class="n">requests</span><span class="o">=</span><span class="n">requests</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">dense_responses</span> <span class="o">=</span> <span class="n">responses</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">query_texts</span><span class="p">)]</span>
+        <span class="n">sparse_responses</span> <span class="o">=</span> <span class="n">responses</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">query_texts</span><span class="p">)</span> <span class="p">:]</span>
+        <span class="n">responses</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">reciprocal_rank_fusion</span><span class="p">([</span><span class="n">dense_response</span><span class="o">.</span><span class="n">points</span><span class="p">,</span> <span class="n">sparse_response</span><span class="o">.</span><span class="n">points</span><span class="p">],</span> <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">dense_response</span><span class="p">,</span> <span class="n">sparse_response</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">dense_responses</span><span class="p">,</span> <span class="n">sparse_responses</span><span class="p">)</span>
+        <span class="p">]</span>
+
+        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_scored_points_to_query_responses</span><span class="p">(</span><span class="n">response</span><span class="p">)</span> <span class="k">for</span> <span class="n">response</span> <span class="ow">in</span> <span class="n">responses</span><span class="p">]</span></div>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_query</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">query</span><span class="p">:</span> <span class="n">types</span><span class="o">.</span><span class="n">PointId</span>
+        <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+        <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span>
+        <span class="o">|</span> <span class="n">types</span><span class="o">.</span><span class="n">SparseVector</span>
+        <span class="o">|</span> <span class="n">types</span><span class="o">.</span><span class="n">Query</span>
+        <span class="o">|</span> <span class="n">types</span><span class="o">.</span><span class="n">NumpyArray</span>
+        <span class="o">|</span> <span class="n">models</span><span class="o">.</span><span class="n">Document</span>
+        <span class="o">|</span> <span class="n">models</span><span class="o">.</span><span class="n">Image</span>
+        <span class="o">|</span> <span class="n">models</span><span class="o">.</span><span class="n">InferenceObject</span>
+        <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">models</span><span class="o">.</span><span class="n">Query</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resolves query interface into a models.Query object</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            query: models.QueryInterface - query as a model or a plain structure like list[float]</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Optional[models.Query]: query as it was, models.Query(nearest=query) or None</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: if query is not of supported type</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">get_args</span><span class="p">(</span><span class="n">types</span><span class="o">.</span><span class="n">Query</span><span class="p">)):</span>
+            <span class="k">return</span> <span class="n">query</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">SparseVector</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">models</span><span class="o">.</span><span class="n">NearestQuery</span><span class="p">(</span><span class="n">nearest</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">models</span><span class="o">.</span><span class="n">NearestQuery</span><span class="p">(</span><span class="n">nearest</span><span class="o">=</span><span class="n">query</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">models</span><span class="o">.</span><span class="n">NearestQuery</span><span class="p">(</span><span class="n">nearest</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">get_args</span><span class="p">(</span><span class="n">types</span><span class="o">.</span><span class="n">PointId</span><span class="p">)):</span>
+            <span class="n">query</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">GrpcToRest</span><span class="o">.</span><span class="n">convert_point_id</span><span class="p">(</span><span class="n">query</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">grpc</span><span class="o">.</span><span class="n">PointId</span><span class="p">)</span> <span class="k">else</span> <span class="n">query</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">models</span><span class="o">.</span><span class="n">NearestQuery</span><span class="p">(</span><span class="n">nearest</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">get_args</span><span class="p">(</span><span class="n">INFERENCE_OBJECT_TYPES</span><span class="p">)):</span>
+            <span class="k">return</span> <span class="n">models</span><span class="o">.</span><span class="n">NearestQuery</span><span class="p">(</span><span class="n">nearest</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">query</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported query type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">query</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_query_request</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">:</span> <span class="n">models</span><span class="o">.</span><span class="n">QueryRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">models</span><span class="o">.</span><span class="n">QueryRequest</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resolve QueryRequest query field</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            query: models.QueryRequest - query request to resolve</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            models.QueryRequest: A deepcopy of the query request with resolved query field</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">query</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+        <span class="n">query</span><span class="o">.</span><span class="n">query</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_query</span><span class="p">(</span><span class="n">query</span><span class="o">.</span><span class="n">query</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">query</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_query_batch_request</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">requests</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">QueryRequest</span><span class="p">]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">QueryRequest</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resolve query field for each query request in a batch</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            requests: Sequence[models.QueryRequest] - query requests to resolve</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Sequence[models.QueryRequest]: A list of deep copied query requests with resolved query fields</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_resolve_query_request</span><span class="p">(</span><span class="n">query</span><span class="p">)</span> <span class="k">for</span> <span class="n">query</span> <span class="ow">in</span> <span class="n">requests</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_embed_models</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">raw_models</span><span class="p">:</span> <span class="n">BaseModel</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">],</span>
+        <span class="n">is_query</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">]:</span>
+        <span class="k">yield from</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_embedder</span><span class="o">.</span><span class="n">embed_models</span><span class="p">(</span>
+            <span class="n">raw_models</span><span class="o">=</span><span class="n">raw_models</span><span class="p">,</span>
+            <span class="n">is_query</span><span class="o">=</span><span class="n">is_query</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_BATCH_SIZE</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_embed_models_strict</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">raw_models</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">BaseModel</span><span class="p">]</span> <span class="o">|</span> <span class="n">BaseModel</span><span class="p">],</span>
+        <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">parallel</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">]:</span>
+        <span class="k">yield from</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_embedder</span><span class="o">.</span><span class="n">embed_models_strict</span><span class="p">(</span>
+            <span class="n">raw_models</span><span class="o">=</span><span class="n">raw_models</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_BATCH_SIZE</span><span class="p">,</span>
+            <span class="n">parallel</span><span class="o">=</span><span class="n">parallel</span><span class="p">,</span>
+        <span class="p">)</span></div>
+</pre></div>
+
+             </article>
+             
+            </div>
+            <footer class="pb-3">
+  
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2026, Qdrant Client Authors.
+
+    </p>
+  </div>
+    
+      <div>
+        Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+      </div>
+     
+
+</footer>
+
+          </div>
+        </div>
+
+        <div class="pytorch-content-right" id="pytorch-content-right">
+          <div class="pytorch-right-menu" id="pytorch-right-menu">
+            <div class="pytorch-side-scroll" id="pytorch-side-scroll-right">
+              
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  
+
+
+  
+
+     
+       <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+         <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+         <script src="../../_static/jquery.js"></script>
+         <script src="../../_static/underscore.js"></script>
+         <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+         <script src="../../_static/doctools.js"></script>
+         <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+     
+
+  
+
+  <script type="text/javascript" src="../../_static/js/vendor/popper.min.js"></script>
+  <script type="text/javascript" src="../../_static/js/vendor/bootstrap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/list.js/1.5.0/list.min.js"></script>
+  <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+  <!-- Begin Footer -->
+
+  <div class="container-fluid docs-tutorials-resources" id="docs-tutorials-resources">
+    <div class="container">
+      <div class="row">
+        
+        <div class="col-md-4 text-center">
+          <h2>Qdrant</h2>
+          <p>Learn more about Qdrant vector search project and ecosystem</p>
+          <a class="with-right-arrow" href="https://qdrant.tech/">Discover Qdrant</a>
+        </div>
+
+        <div class="col-md-4 text-center">
+          <h2>Similarity Learning</h2>
+          <p>Explore practical problem solving with Similarity Learning</p>
+          <a class="with-right-arrow" href="https://qdrant.tech/articles/">Learn Similarity Learning</a>
+        </div>
+
+        <div class="col-md-4 text-center">
+          <h2>Community</h2>
+          <p>Find people dealing with similar problems and get answers to your questions</p>
+          <a class="with-right-arrow" href="https://discord.gg/tdtYvXjC4h">Join Community</a>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-logo-wrapper">
+        <a href="/" class="footer-logo">
+          <img class="call-to-action-img" src="_static/images/logo.svg"/>
+        </a>
+      </div>
+
+      <div class="footer-links-wrapper">
+        <div class="footer-links-col">
+          <ul>
+            <li class="list-title"><a href="https://qdrant.tech/">Qdrant</a></li>
+            <li><a href="https://qdrant.tech/">Ecosystem</a></li>
+            <li><a href="https://qdrant.tech/blog/">Blog</a></li>
+            <li><a href="https://discord.gg/tdtYvXjC4h" target="_blank">Community</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <ul>
+            <li class="list-title">Resources</li>
+            <li><a href="https://qdrant.tech/solutions/">Demos</a></li>
+            <li><a href="https://qdrant.tech/articles/">Articles</a></li>
+            <li><a href="https://qdrant.tech/use-cases/">Use-Cases</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col follow-us-col">
+          <ul>
+            <li class="list-title">Stay Connected</li>
+            <li>
+              <div id="mc_embed_signup">
+                <form
+                  action="https://tech.us1.list-manage.com/subscribe/post?u=69617d79374ac6280dd2230b2&amp;id=acb2b876fc"
+                  method="post"
+                  id="mc-embedded-subscribe-form"
+                  name="mc-embedded-subscribe-form"
+                  class="email-subscribe-form validate"
+                  target="_blank"
+                  novalidate>
+                  <div id="mc_embed_signup_scroll" class="email-subscribe-form-fields-wrapper">
+                    <div class="mc-field-group">
+                      <label for="mce-EMAIL" style="display:none;">Email Address</label>
+                      <input type="email" value="" name="EMAIL" class="required email" id="mce-EMAIL" placeholder="Email Address">
+                    </div>
+
+                    <div id="mce-responses" class="clear">
+                      <div class="response" id="mce-error-response" style="display:none"></div>
+                      <div class="response" id="mce-success-response" style="display:none"></div>
+                    </div>
+
+                    <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_75419c71fe0a935e53dfa4a3f_91d0dccd39" tabindex="-1" value=""></div>
+
+                    <div class="clear">
+                      <input type="submit" value="" name="subscribe" id="mc-embedded-subscribe" class="button email-subscribe-button">
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+            </li>
+          </ul>
+
+          <div class="footer-social-icons">
+            <a href="https://www.linkedin.com/company/qdrant/" target="_blank" class="linkedin">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="https://twitter.com/qdrant_engine" target="_blank" class="twitter">
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+            <a href="https://discord.gg/tdtYvXjC4h" target="_blank" class="discord">
+              <i class="fa-brands fa-discord"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+
+  <div class="cookie-banner-wrapper">
+  <div class="container">
+    <p class="gdpr-notice">To analyze traffic and optimize your experience, we serve cookies on this site. By clicking or navigating, you agree to allow our usage of cookies. Read our <a href="https://qdrant.tech/legal/privacy-policy/">Privacy Policy</a>.</p>
+    <img class="close-button" src="../../_static/images/qdrant-x.svg">
+  </div>
+</div>
+
+  <!-- End Footer -->
+
+  <!-- Begin Mobile Menu -->
+
+  <div class="mobile-main-menu">
+    <div class="container-fluid">
+      <div class="container">
+        <div class="mobile-main-menu-header-container">
+          <a class="header-logo" href="/" aria-label="Logo"></a>
+          <a class="main-menu-close-button" href="#" data-behavior="close-mobile-menu"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-main-menu-links-container">
+      <div class="main-menu">
+        <ul>
+          <li>
+            <a href="/">Get Started</a>
+          </li>
+
+          <li>
+            <a href="https://qdrant.tech/blog/">Blog</a>
+          </li>
+
+          <li class="resources-mobile-menu-title" class="active">
+            Community
+          </li>
+
+          <li>
+            <ul class="resources-mobile-menu-items">
+              <li>
+                <a class="nav-dropdown-item" href="https://www.linkedin.com/company/qdrant/">
+                  <span class="dropdown-title">
+                    <i class="fa-brands fa-linkedin"></i>
+                    Linkedin
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-dropdown-item" href="https://twitter.com/qdrant_engine" target="_blank">
+                  <span class="dropdown-title">
+                    <i class="fa-brands fa-twitter"></i>
+                    Twitter
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-dropdown-item" href="https://discord.gg/tdtYvXjC4h">
+                  <span class="dropdown-title">
+                    <i class="fa-brands fa-discord"></i>
+                    Discord
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <a href="https://github.com/qdrant/qdrant_client">Github</a>
+          </li>
+
+          <li>
+            <a href="https://qdrant.tech/">Qdrant</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- End Mobile Menu -->
+
+  <script type="text/javascript" src="../../_static/js/vendor/anchor.min.js"></script>
+
+  <script type="text/javascript">
+    $(document).ready(function() {
+      mobileMenu.bind();
+      mobileTOC.bind();
+      pytorchAnchors.bind();
+      sideMenus.bind();
+      scrollToAnchor.bind();
+      highlightNavigation.bind();
+      mainMenuDropdown.bind();
+      filterTags.bind();
+
+      // Add class to links that have code blocks, since we cannot create links in code blocks
+      $("article.pytorch-article a span.pre").each(function(e) {
+        $(this).closest("a").addClass("has-code");
+      });
+    })                                                                                         
+  </script>
+
+  
+ </body>
+</html>
